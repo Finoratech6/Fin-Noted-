@@ -1,47 +1,3104 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="amoled">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#050505">
-<title>Note Vector · FinoraTech</title>
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050505" />
+  <meta name="description" content="Note Vector oleh FinoraTech — Aplikasi pencatatan cerdas profesional." />
+  <title>Note Vector — FinoraTech</title>
+
+  <style>
+    /* ==========================================================================
+       FINORATECH NOTE VECTOR — SISTEM DESAIN EDITORIAL & 6 TEMA KURASI
+       ========================================================================== */
+    :root,
+    [data-theme="amoled"] {
+      --bg-primary: #050505;
+      --bg-secondary: #0E1013;
+      --bg-surface: #16181D;
+      --bg-elevated: #20232B;
+      --border-hairline: #1E2128;
+      --border-strong: #2F3440;
+      --ink-primary: #F3F4F6;
+      --ink-secondary: #9CA3AF;
+      --ink-muted: #6B7280;
+      --accent: #2878FF;
+      --accent-hover: #5798FF;
+      --accent-muted: rgba(40, 120, 255, 0.14);
+      --brand-note-ink: #38619C;
+      --danger: #EF4444;
+      --danger-muted: rgba(239, 68, 68, 0.14);
+      --success: #10B981;
+      --success-muted: rgba(16, 185, 129, 0.14);
+      --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-editor: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --editor-size: 16px;
+    }
+
+    [data-theme="nordic"] {
+      --bg-primary: #11151C;
+      --bg-secondary: #171D26;
+      --bg-surface: #202835;
+      --bg-elevated: #293343;
+      --border-hairline: #252E3D;
+      --border-strong: #37455C;
+      --ink-primary: #F1F5F9;
+      --ink-secondary: #94A3B8;
+      --ink-muted: #64748B;
+      --accent: #38BDF8;
+      --accent-hover: #7DD3FC;
+      --accent-muted: rgba(56, 189, 248, 0.15);
+      --brand-note-ink: #5A8AC4;
+    }
+
+    [data-theme="sepia"] {
+      --bg-primary: #F6F1E7;
+      --bg-secondary: #EFE7D8;
+      --bg-surface: #FBF8F2;
+      --bg-elevated: #E5DBC7;
+      --border-hairline: #E2D8C5;
+      --border-strong: #CBBFA7;
+      --ink-primary: #292018;
+      --ink-secondary: #5C4E3E;
+      --ink-muted: #8A7966;
+      --accent: #B45309;
+      --accent-hover: #D97706;
+      --accent-muted: rgba(180, 83, 9, 0.12);
+      --brand-note-ink: #1E3A5F;
+    }
+
+    [data-theme="matcha"] {
+      --bg-primary: #F2F5F0;
+      --bg-secondary: #E7EEE4;
+      --bg-surface: #FAFDF9;
+      --bg-elevated: #DAE5D6;
+      --border-hairline: #D7E2D3;
+      --border-strong: #B8C8B2;
+      --ink-primary: #1B261D;
+      --ink-secondary: #435747;
+      --ink-muted: #6F8573;
+      --accent: #2E6F40;
+      --accent-hover: #3B8A51;
+      --accent-muted: rgba(46, 111, 64, 0.12);
+      --brand-note-ink: #1E3A5F;
+    }
+
+    [data-theme="alabaster"] {
+      --bg-primary: #FAFAFB;
+      --bg-secondary: #F2F4F7;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #E6E9EF;
+      --border-hairline: #E5E7EB;
+      --border-strong: #CBD2DC;
+      --ink-primary: #111827;
+      --ink-secondary: #4B5563;
+      --ink-muted: #6B7280;
+      --accent: #2563EB;
+      --accent-hover: #3B82F6;
+      --accent-muted: rgba(37, 99, 235, 0.10);
+      --brand-note-ink: #1E3A5F;
+    }
+
+    [data-theme="espresso"] {
+      --bg-primary: #120E0C;
+      --bg-secondary: #1A1411;
+      --bg-surface: #241C18;
+      --bg-elevated: #302520;
+      --border-hairline: #2B221D;
+      --border-strong: #42342D;
+      --ink-primary: #F5EFEA;
+      --ink-secondary: #B8A89C;
+      --ink-muted: #847468;
+      --accent: #D97706;
+      --accent-hover: #F59E0B;
+      --accent-muted: rgba(217, 119, 6, 0.15);
+      --brand-note-ink: #8C7365;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      min-height: 100dvh;
+      background-color: var(--bg-primary);
+      color: var(--ink-primary);
+      font-family: var(--font-ui);
+      font-size: 15px;
+      line-height: 1.5;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      padding: 0;
+      transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* ==========================================================================
+       STRUKTUR KERANGKA UTAMA (DESKTOP & SELULER)
+       ========================================================================== */
+    #app {
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      overflow: hidden;
+      background: var(--bg-primary);
+    }
+
+    .nv-sidebar {
+      width: 248px;
+      flex-shrink: 0;
+      background: var(--bg-secondary);
+      border-right: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      user-select: none;
+    }
+
+    .nv-main {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--bg-primary);
+    }
+
+    @media (min-width: 769px) {
+      .nv-mobile-only, .nv-mobile-bar { display: none !important; }
+    }
+
+    @media (max-width: 768px) {
+      .nv-sidebar, .nv-desktop-only { display: none !important; }
+    }
+
+    .nv-focus-mode .nv-sidebar,
+    .nv-focus-mode .nv-list-col,
+    .nv-focus-mode .nv-mobile-bar {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       TOP BAR RINGKAS 52PX & BARIS FILTER HORIZONTAL
+       ========================================================================== */
+    .nv-topbar {
+      height: 52px;
+      min-height: 52px;
+      padding: 0 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: var(--bg-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .nv-ws-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 36px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+    .nv-ws-trigger:hover {
+      background: var(--bg-surface);
+    }
+
+    .nv-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-secondary);
+      flex-shrink: 0;
+    }
+    .nv-icon-btn:hover {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+    }
+
+    .nv-search-wrap {
+      padding: 10px 14px 6px;
+      flex-shrink: 0;
+    }
+
+    .nv-search-field {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      padding: 0 12px;
+      height: 40px;
+    }
+    .nv-search-field:focus-within {
+      border-color: var(--accent);
+    }
+    .nv-search-field input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-size: 13.5px;
+      padding-left: 8px;
+      color: var(--ink-primary);
+    }
+
+    .nv-filter-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px 10px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--border-hairline);
+      flex-shrink: 0;
+    }
+
+    .nv-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      color: var(--ink-secondary);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-hairline);
+      flex-shrink: 0;
+    }
+    .nv-chip:hover {
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+    .nv-chip.active {
+      background: var(--accent-muted);
+      border-color: transparent;
+      color: var(--accent-hover);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       DAFTAR CATATAN 1PX HAIRLINE (TANPA KOTAK BERTUMPUK)
+       ========================================================================== */
+    .nv-split {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .nv-list-col {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background: var(--bg-primary);
+    }
+
+    @media (min-width: 769px) {
+      .nv-list-col {
+        width: 350px;
+        flex-shrink: 0;
+        border-right: 1px solid var(--border-hairline);
+      }
+    }
+
+    .nv-editor-col {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background: var(--bg-primary);
+    }
+
+    @media (max-width: 768px) {
+      .nv-list-col.mob-hide { display: none; }
+      .nv-editor-col.mob-hide { display: none; }
+    }
+
+    .nv-note-list {
+      flex: 1;
+      overflow-y: auto;
+      padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .nv-note-item {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: background-color 0.14s ease;
+    }
+    .nv-note-item:hover {
+      background: var(--bg-secondary);
+    }
+    .nv-note-item.selected {
+      background: var(--bg-secondary);
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+
+    .nv-note-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      line-height: 1.35;
+    }
+
+    .nv-note-excerpt {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .nv-note-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 7px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .nv-tag-badge {
+      color: var(--accent-hover);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+
+    /* ==========================================================================
+       EDITOR TEKS KAYA & MARKDOWN
+       ========================================================================== */
+    .nv-ed-header {
+      height: 50px;
+      min-height: 50px;
+      padding: 0 12px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .nv-ed-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: 5px 12px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: var(--bg-secondary);
+      overflow-x: auto;
+      flex-shrink: 0;
+    }
+
+    .nv-tool {
+      min-width: 34px;
+      height: 32px;
+      padding: 0 7px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .nv-tool:hover {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+    }
+
+    .nv-ed-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px 18px calc(92px + env(safe-area-inset-bottom, 0px));
+    }
+    @media (min-width: 769px) {
+      .nv-ed-scroll { padding: 34px 48px 64px; }
+    }
+
+    .nv-ed-inner {
+      max-width: 70ch;
+      margin: 0 auto;
+    }
+
+    .nv-ed-title-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+      margin-bottom: 8px;
+    }
+
+    .nv-ed-canvas {
+      font-family: var(--font-editor);
+      font-size: var(--editor-size);
+      line-height: 1.72;
+      color: var(--ink-primary);
+      outline: none;
+      min-height: 46dvh;
+      word-break: break-word;
+    }
+    .nv-ed-canvas:empty::before {
+      content: attr(data-placeholder);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+    .nv-ed-canvas h1 { font-size: 1.6em; font-weight: 700; margin: 0.9em 0 0.4em; line-height: 1.25; }
+    .nv-ed-canvas h2 { font-size: 1.3em; font-weight: 600; margin: 0.85em 0 0.35em; line-height: 1.3; }
+    .nv-ed-canvas h3 { font-size: 1.12em; font-weight: 600; margin: 0.75em 0 0.3em; }
+    .nv-ed-canvas p { margin: 0.5em 0; }
+    .nv-ed-canvas ul { list-style: disc; padding-left: 1.4rem; margin: 0.5em 0; }
+    .nv-ed-canvas ol { list-style: decimal; padding-left: 1.4rem; margin: 0.5em 0; }
+    .nv-ed-canvas blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 6px 14px;
+      margin: 12px 0;
+      background: var(--accent-muted);
+      color: var(--ink-secondary);
+      border-radius: 0 8px 8px 0;
+    }
+    .nv-ed-canvas pre {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86em;
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+    .nv-ed-canvas code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      background: var(--bg-surface);
+      padding: 2px 5px;
+      border-radius: 4px;
+      color: var(--accent-hover);
+    }
+    .nv-ed-canvas pre code { background: transparent; padding: 0; color: inherit; }
+    .nv-ed-canvas a { color: var(--accent-hover); text-decoration: underline; }
+    .nv-ed-canvas img { max-width: 100%; height: auto; border-radius: 8px; margin: 12px 0; }
+
+    .nv-checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 6px 0;
+    }
+    .nv-checklist-box {
+      width: 18px;
+      height: 18px;
+      margin-top: 4px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .nv-checklist-item[data-checked="true"] .nv-checklist-text {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+    .nv-checklist-text { flex: 1; outline: none; }
+
+    .nv-ed-footer {
+      height: 34px;
+      padding: 0 16px;
+      border-top: 1px solid var(--border-hairline);
+      background: var(--bg-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       NAVIGASI BAWAH SELULER & BOTTOM SHEET / MODAL
+       ========================================================================== */
+    .nv-mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: calc(58px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      z-index: 30;
+    }
+
+    .nv-tab-btn {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+    .nv-tab-btn.active {
+      color: var(--accent-hover);
+      font-weight: 600;
+    }
+
+    .nv-fab-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(40, 120, 255, 0.32);
+      flex-shrink: 0;
+    }
+
+    .nv-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 38px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .nv-btn-primary { background: var(--accent); color: #FFFFFF; }
+    .nv-btn-primary:hover { background: var(--accent-hover); }
+    .nv-btn-surface { background: var(--bg-surface); border: 1px solid var(--border-hairline); color: var(--ink-primary); }
+    .nv-btn-danger { background: var(--danger-muted); color: #F87171; }
+
+    .nv-input, .nv-select, .nv-textarea {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      color: var(--ink-primary);
+      outline: none;
+    }
+    .nv-input:focus, .nv-select:focus, .nv-textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .nv-nav-row {
+      width: 100%;
+      min-height: 38px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      text-align: left;
+    }
+    .nv-nav-row:hover { background: var(--bg-surface); color: var(--ink-primary); }
+    .nv-nav-row.active { background: var(--accent-muted); color: var(--accent-hover); font-weight: 600; }
+
+    /* Bottom Sheet di Seluler & Dialog Elegan di Desktop */
+    .nv-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 80;
+    }
+    @media (min-width: 769px) {
+      .nv-sheet-backdrop {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+
+    .nv-sheet-panel {
+      width: 100%;
+      max-width: 460px;
+      max-height: 86dvh;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-strong);
+      border-radius: 18px 18px 0 0;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: sheetSlideUp 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    @media (min-width: 769px) {
+      .nv-sheet-panel {
+        border: 1px solid var(--border-strong);
+        border-radius: 14px;
+      }
+    }
+
+    @keyframes sheetSlideUp {
+      from { transform: translateY(24px); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .nv-sheet-handle {
+      width: 36px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--border-strong);
+      margin: 10px auto 2px;
+      flex-shrink: 0;
+    }
+    @media (min-width: 769px) {
+      .nv-sheet-handle { display: none; }
+    }
+
+    .nv-sheet-action {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-primary);
+      border-bottom: 1px solid var(--border-hairline);
+      text-align: left;
+    }
+    .nv-sheet-action:last-child { border-bottom: none; }
+    .nv-sheet-action:hover { background: var(--bg-surface); }
+
+    /* ==========================================================================
+       LAYAR KUNCI PIN / SANDI & TOAST
+       ========================================================================== */
+    .nv-lock-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 32px 20px;
+      z-index: 95;
+      overflow-y: auto;
+    }
+
+    .nv-keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      width: 100%;
+      max-width: 270px;
+    }
+
+    .nv-key {
+      height: 54px;
+      border-radius: 12px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-hairline);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nv-key:active {
+      background: var(--accent-muted);
+      border-color: var(--accent);
+    }
+
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      75% { transform: translateX(7px); }
+    }
+    .nv-shake { animation: shakeAnim 0.28s ease; }
+
+    #toast-box {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 72px;
+      z-index: 99;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: max-content;
+      max-width: calc(100vw - 32px);
+      pointer-events: none;
+    }
+    @media (min-width: 769px) {
+      #toast-box { bottom: 20px; }
+    }
+    .nv-toast {
+      pointer-events: auto;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-primary);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+  </style>
 </head>
 <body>
-<div class="app" id="app">
-  <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
-    <div class="brand"><span class="logo" aria-hidden="true">NV</span><div><strong>Note Vector</strong><small>by FinoraTech</small></div></div>
-    <nav class="nav" id="nav">
-      <button data-view="home">Beranda</button>
-      <button data-view="all">Semua Catatan</button>
-      <button data-view="favorites">Favorit</button>
-      <button data-view="pinned">Disematkan</button>
-      <button data-view="notebooks">Buku Catatan</button>
-      <button data-view="trash">Sampah</button>
-      <button data-view="settings">Pengaturan</button>
+
+  <!-- ==========================================================================
+       KERANGKA INSTAN 0MS — TOP BAR 52PX, FILTER HORIZONTAL & DAFTAR 1PX HAIRLINE
+       ========================================================================== -->
+  <div id="app">
+    <aside class="nv-sidebar">
+      <div style="padding:12px 14px;border-bottom:1px solid var(--border-hairline);display:flex;align-items:center;justify-content:space-between;">
+        <div style="display:flex;align-items:center;gap:9px;">
+          <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+            <rect width="64" height="64" rx="16" fill="#0B192C"/>
+            <path d="M21 15H38L45 22V47C45 48.66 43.66 50 42 50H21C19.34 50 18 48.66 18 47V18C18 16.34 19.34 15 21 15Z" stroke="#2878FF" stroke-width="4.2" stroke-linejoin="round"/>
+            <path d="M37 15V22H45" stroke="#45D0FF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="24" y1="28" x2="35" y2="28" stroke="#E5F1FF" stroke-width="3.4" stroke-linecap="round"/>
+            <line x1="24" y1="35" x2="38" y2="35" stroke="#E5F1FF" stroke-width="3.4" stroke-linecap="round"/>
+          </svg>
+          <span style="font-size:14px;font-weight:700;letter-spacing:-0.01em;">Ruang Kerja Pribadi</span>
+        </div>
+      </div>
+      <div style="padding:12px;">
+        <button type="button" data-action="new-note" class="nv-btn nv-btn-primary" style="width:100%;">+ Catatan Baru</button>
+      </div>
+      <nav style="flex:1;padding:0 10px;overflow-y:auto;">
+        <button type="button" data-filter="all" class="nv-nav-row active"><span>Semua Catatan</span><span>3</span></button>
+        <button type="button" data-filter="pinned" class="nv-nav-row"><span>Disematkan</span><span>2</span></button>
+        <button type="button" data-filter="favorites" class="nv-nav-row"><span>Favorit</span><span>2</span></button>
+        <button type="button" data-view="templates" class="nv-nav-row"><span>Templat</span></button>
+        <button type="button" data-filter="trash" class="nv-nav-row"><span>Sampah</span></button>
+        <button type="button" data-view="settings" class="nv-nav-row"><span>Pengaturan</span></button>
+      </nav>
+    </aside>
+
+    <main class="nv-main">
+      <div class="nv-split">
+        <section class="nv-list-col">
+          <!-- Top Bar Ringkas 52px -->
+          <header class="nv-topbar">
+            <button type="button" data-action="open-ws-sheet" class="nv-ws-trigger">
+              <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+                <rect width="64" height="64" rx="16" fill="#0B192C"/>
+                <path d="M21 15H38L45 22V47C45 48.66 43.66 50 42 50H21C19.34 50 18 48.66 18 47V18C18 16.34 19.34 15 21 15Z" stroke="#2878FF" stroke-width="4.2" stroke-linejoin="round"/>
+                <path d="M37 15V22H45" stroke="#45D0FF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="24" y1="28" x2="35" y2="28" stroke="#E5F1FF" stroke-width="3.4" stroke-linecap="round"/>
+                <line x1="24" y1="35" x2="38" y2="35" stroke="#E5F1FF" stroke-width="3.4" stroke-linecap="round"/>
+              </svg>
+              <span>Ruang Kerja Pribadi ▾</span>
+            </button>
+            <div style="display:flex;align-items:center;gap:2px;">
+              <button type="button" data-action="quick-lock" class="nv-icon-btn" aria-label="Kunci Aplikasi">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </button>
+              <button type="button" data-action="open-more-sheet" class="nv-icon-btn" aria-label="Menu Lainnya">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+              </button>
+            </div>
+          </header>
+
+          <!-- Bilah Pencarian Tunggal -->
+          <div class="nv-search-wrap">
+            <div class="nv-search-field">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="main-search" placeholder="Cari judul, isi catatan, atau #tag..." />
+            </div>
+          </div>
+
+          <!-- Baris Filter Horizontal (Scrollable Pills) -->
+          <div class="nv-filter-strip no-scrollbar">
+            <button type="button" data-filter="all" class="nv-chip active">Semua</button>
+            <button type="button" data-filter="pinned" class="nv-chip">Disematkan</button>
+            <button type="button" data-filter="favorites" class="nv-chip">Favorit</button>
+            <button type="button" data-nb="nb_strategy" class="nv-chip">Kerja &amp; Strategi</button>
+            <button type="button" data-nb="nb_personal" class="nv-chip">Catatan Pribadi</button>
+            <button type="button" data-nb="nb_ideas" class="nv-chip">Ide &amp; Riset</button>
+            <button type="button" data-action="new-notebook" class="nv-chip">+ Buku</button>
+          </div>
+
+          <!-- Daftar Catatan 1px Hairline (Tanpa Kotak Bertumpuk) -->
+          <div class="nv-note-list">
+            <div data-open-note="note_welcome" class="nv-note-item">
+              <div style="min-width:0;flex:1;">
+                <div class="nv-note-title">Selamat Datang di Note Vector</div>
+                <div class="nv-note-excerpt">Mulai menulis dengan jernih. Gunakan pintasan Markdown seperti # untuk judul atau [] untuk daftar tugas interaktif.</div>
+                <div class="nv-note-meta">
+                  <span>Catatan Pribadi · Baru saja</span>
+                  <span class="nv-tag-badge">#panduan</span>
+                </div>
+              </div>
+            </div>
+            <div data-open-note="note_roadmap" class="nv-note-item">
+              <div style="min-width:0;flex:1;">
+                <div class="nv-note-title">Peta Jalan Produk &amp; Arsitektur</div>
+                <div class="nv-note-excerpt">Fokus pada kecepatan buka instan, penyimpanan lokal yang aman, dan pengalaman menulis jangka panjang tanpa gangguan.</div>
+                <div class="nv-note-meta">
+                  <span>Kerja &amp; Strategi · 2 jam lalu</span>
+                  <span class="nv-tag-badge">#produk</span>
+                  <span class="nv-tag-badge">#strategi</span>
+                </div>
+              </div>
+            </div>
+            <div data-open-note="note_weekly" class="nv-note-item">
+              <div style="min-width:0;flex:1;">
+                <div class="nv-note-title">Ringkasan Evaluasi Mingguan</div>
+                <div class="nv-note-excerpt">Prioritas minggu ini: menyederhanakan alur pencatatan harian dan mengaktifkan perlindungan PIN pada perangkat seluler.</div>
+                <div class="nv-note-meta">
+                  <span>Kerja &amp; Strategi · Kemarin</span>
+                  <span class="nv-tag-badge">#mingguan</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Bilah Navigasi Bawah Seluler (Satu Tombol Aksi Utama +) -->
+    <nav class="nv-mobile-bar">
+      <button type="button" data-view="notes" class="nv-tab-btn active"><span>Catatan</span></button>
+      <button type="button" data-action="open-nb-sheet" class="nv-tab-btn"><span>Buku</span></button>
+      <button type="button" data-action="new-note" class="nv-fab-btn" aria-label="Tulis Catatan Baru">+</button>
+      <button type="button" data-view="templates" class="nv-tab-btn"><span>Templat</span></button>
+      <button type="button" data-view="settings" class="nv-tab-btn"><span>Pengaturan</span></button>
     </nav>
-    <div class="sidebar-foot"><small class="save" data-save></small></div>
-  </aside>
-  <div class="scrim" id="scrim"></div>
-  <main class="main">
-    <header class="topbar">
-      <button class="btn ghost menu-btn" id="menu-btn" aria-label="Buka menu">Menu</button>
-      <input type="search" id="search" placeholder="Cari judul, isi, kategori, atau tag" aria-label="Cari catatan" autocomplete="off">
-      <button class="btn primary" id="new-btn">Catatan baru</button>
-    </header>
-    <section class="view" id="view" aria-live="polite"><p class="empty">Memuat catatan…</p></section>
-  </main>
-</div>
-<input type="file" id="import-file" accept="application/json,.json" hidden>
-<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
-  <div class="dialog">
-    <h3 id="modal-title"></h3>
-    <p id="modal-text"></p>
-    <div class="row"><button class="btn ghost" id="modal-cancel">Batal</button><button class="btn primary" id="modal-ok">OK</button></div>
   </div>
-</div>
-<div class="toast" id="toast" role="status"></div>
-<script src="db.js"></script>
-<script src="app.js"></script>
+
+  <div id="toast-box" aria-live="polite"></div>
+  <div id="sheet-root"></div>
+  <div id="lock-root"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ========================================================================
+         1. UTILITAS INTI, SANITASI & HASHING LOKAL (ES5 BERSIH)
+         ======================================================================== */
+      var Utils = {
+        uid: function (prefix) {
+          return (prefix || 'nv') + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+        },
+
+        escapeHTML: function (str) {
+          if (str === null || str === undefined) return '';
+          return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        },
+
+        stripHTML: function (html) {
+          if (!html) return '';
+          var div = document.createElement('div');
+          div.innerHTML = html;
+          return (div.textContent || div.innerText || '').replace(/\s+/g, ' ').trim();
+        },
+
+        sanitizeHTML: function (html) {
+          if (!html) return '';
+          var div = document.createElement('div');
+          div.innerHTML = html;
+          var blocked = div.querySelectorAll('script, iframe, object, embed, link, meta, style');
+          for (var i = 0; i < blocked.length; i++) {
+            if (blocked[i].parentNode) blocked[i].parentNode.removeChild(blocked[i]);
+          }
+          var all = div.querySelectorAll('*');
+          for (var j = 0; j < all.length; j++) {
+            var el = all[j];
+            var attrs = el.attributes;
+            for (var k = attrs.length - 1; k >= 0; k--) {
+              var name = attrs[k].name.toLowerCase();
+              var val = (attrs[k].value || '').trim().toLowerCase();
+              if (name.indexOf('on') === 0) {
+                el.removeAttribute(attrs[k].name);
+              } else if ((name === 'href' || name === 'src') && val.indexOf('javascript:') === 0) {
+                el.removeAttribute(attrs[k].name);
+              }
+            }
+          }
+          return div.innerHTML;
+        },
+
+        computeStats: function (html) {
+          var text = Utils.stripHTML(html);
+          var words = text ? text.split(/\s+/).filter(Boolean).length : 0;
+          var chars = text.length;
+          var mins = Math.max(1, Math.ceil(words / 200));
+          return {
+            words: words,
+            chars: chars,
+            readingTime: words === 0 ? '0 mnt baca' : mins + ' mnt baca'
+          };
+        },
+
+        relativeTime: function (ts) {
+          if (!ts) return 'Baru saja';
+          var diff = Math.max(0, Date.now() - ts);
+          var sec = Math.floor(diff / 1000);
+          if (sec < 60) return 'Baru saja';
+          var min = Math.floor(sec / 60);
+          if (min < 60) return min + ' mnt lalu';
+          var hr = Math.floor(min / 60);
+          if (hr < 24) return hr + ' jam lalu';
+          var day = Math.floor(hr / 24);
+          if (day === 1) return 'Kemarin';
+          if (day < 7) return day + ' hari lalu';
+          return new Date(ts).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+        },
+
+        formatDateTime: function (ts) {
+          if (!ts) return '-';
+          return new Date(ts).toLocaleString('id-ID', {
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+          });
+        },
+
+        hashSecret: function (secret, salt) {
+          var str = (salt || 'finoratech_nv') + '::' + String(secret || '') + '::v1';
+          var h1 = 0x811c9dc5;
+          var h2 = 0x01000193;
+          for (var i = 0; i < str.length; i++) {
+            var ch = str.charCodeAt(i);
+            h1 ^= ch;
+            h1 = (h1 + (h1 << 1) + (h1 << 4) + (h1 << 7) + (h1 << 8) + (h1 << 24)) >>> 0;
+            h2 ^= (ch + i);
+            h2 = (h2 + (h2 << 2) + (h2 << 5) + (h2 << 9)) >>> 0;
+          }
+          var p1 = ('00000000' + h1.toString(16)).slice(-8);
+          var p2 = ('00000000' + h2.toString(16)).slice(-8);
+          return 'nv_' + p1 + p2;
+        },
+
+        debounce: function (fn, wait) {
+          var timer = null;
+          return function () {
+            var ctx = this;
+            var args = arguments;
+            clearTimeout(timer);
+            timer = setTimeout(function () { fn.apply(ctx, args); }, wait);
+          };
+        }
+      };
+
+      /* ========================================================================
+         2. IKON SVG MINIMALIS & LOGO RESMI NOTE VECTOR — FINORATECH
+         ======================================================================== */
+      var Icons = {
+        appIcon: function (size) {
+          var s = size || 24;
+          return (
+            '<svg width="' + s + '" height="' + s + '" viewBox="0 0 64 64" fill="none">' +
+              '<rect width="64" height="64" rx="16" fill="#0B192C"/>' +
+              '<path d="M21 15H38L45 22V47C45 48.66 43.66 50 42 50H21C19.34 50 18 48.66 18 47V18C18 16.34 19.34 15 21 15Z" stroke="#2878FF" stroke-width="4.2" stroke-linejoin="round"/>' +
+              '<path d="M37 15V22H45" stroke="#45D0FF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+              '<line x1="24" y1="28" x2="35" y2="28" stroke="#E5F1FF" stroke-width="3.4" stroke-linecap="round"/>' +
+              '<line x1="24" y1="35" x2="38" y2="35" stroke="#E5F1FF" stroke-width="3.4" stroke-linecap="round"/>' +
+              '<line x1="24" y1="42" x2="32" y2="42" stroke="#E5F1FF" stroke-width="3.4" stroke-linecap="round"/>' +
+            '</svg>'
+          );
+        },
+
+        fullBrandLockup: function () {
+          return (
+            '<div style="display:inline-flex;align-items:center;gap:12px;">' +
+              Icons.appIcon(44) +
+              '<div style="display:flex;flex-direction:column;line-height:1;">' +
+                '<span style="font-size:21px;font-weight:800;letter-spacing:-0.02em;color:var(--brand-note-ink);">NOTE</span>' +
+                '<span style="font-size:11px;font-weight:700;letter-spacing:0.22em;color:var(--accent);margin-top:2px;">VECTOR</span>' +
+                '<span style="font-size:9px;font-weight:600;letter-spacing:0.24em;color:var(--ink-muted);margin-top:3px;">FINORATECH</span>' +
+              '</div>' +
+            '</div>'
+          );
+        },
+
+        notes: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+        book: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+        templates: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>',
+        settings: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+        plus: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+        search: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+        lock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+        dots: '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>',
+        pin: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>',
+        pinFill: '<svg width="13" height="13" viewBox="0 0 24 24" fill="var(--accent)"><path d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>',
+        star: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+        starFill: '<svg width="13" height="13" viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+        back: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>',
+        close: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+        trash: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+        copy: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+        history: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><polyline points="12 7 12 12 15 15"/></svg>',
+        focus: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>',
+        info: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
+        link: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+        image: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>',
+        download: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+        check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+        backspace: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>'
+      };
+
+      /* ========================================================================
+         3. 6 TEMA EDITORIAL KURASI MANUSIA & TEMPLAT DOKUMEN
+         ======================================================================== */
+      var Themes = [
+        { id: 'amoled', name: 'AMOLED Obsidian', desc: 'Hitam pekat & Electric Blue', bg: '#050505', surf: '#16181D', acc: '#2878FF', mode: 'Gelap' },
+        { id: 'nordic', name: 'Nordic Slate', desc: 'Grafit sejuk & Sky Blue', bg: '#11151C', surf: '#202835', acc: '#38BDF8', mode: 'Gelap' },
+        { id: 'sepia', name: 'Kertas Sepia Hangat', desc: 'Krem arsip nyaman dibaca', bg: '#F6F1E7', surf: '#FBF8F2', acc: '#B45309', mode: 'Terang' },
+        { id: 'matcha', name: 'Kyoto Matcha', desc: 'Perkamen lembut & hijau tenang', bg: '#F2F5F0', surf: '#FAFDF9', acc: '#2E6F40', mode: 'Terang' },
+        { id: 'alabaster', name: 'Solarized Alabaster', desc: 'Putih studio bersih siang hari', bg: '#FAFAFB', surf: '#FFFFFF', acc: '#2563EB', mode: 'Terang' },
+        { id: 'espresso', name: 'Midnight Espresso', desc: 'Cokelat panggang gelap & amber', bg: '#120E0C', surf: '#241C18', acc: '#D97706', mode: 'Gelap' }
+      ];
+
+      var Templates = [
+        {
+          id: 'tpl_blank',
+          title: 'Halaman Kosong',
+          desc: 'Kanvas bersih bebas gangguan untuk langsung menulis.',
+          tags: ['draf'],
+          html: '<p><br></p>'
+        },
+        {
+          id: 'tpl_meeting',
+          title: 'Catatan Rapat & Keputusan',
+          desc: 'Agenda rapat, keputusan final, dan daftar tindak lanjut tim.',
+          tags: ['rapat'],
+          html: '<h2>Agenda Rapat</h2><ul><li>Evaluasi progres pekan ini</li><li>Penyelarasan prioritas berikutnya</li></ul><h2>Keputusan Utama</h2><blockquote>Tuliskan kesepakatan utama di sini.</blockquote><h2>Tindak Lanjut</h2><div class="nv-checklist-item" data-checked="false"><input type="checkbox" class="nv-checklist-box"><div class="nv-checklist-text" contenteditable="true">Kirim ringkasan keputusan ke tim</div></div>'
+        },
+        {
+          id: 'tpl_prd',
+          title: 'Spesifikasi Produk (PRD)',
+          desc: 'Masalah pengguna, metrik keberhasilan, dan daftar fitur.',
+          tags: ['produk', 'prd'],
+          html: '<h2>1. Latar Belakang</h2><p>Jelaskan masalah pengguna dan tujuan utama fitur ini.</p><h2>2. Kriteria Keberhasilan</h2><ul><li>Alur kerja terasa cepat, ringkas, dan intuitif</li><li>Nol kehilangan data saat offline</li></ul><h2>3. Daftar Tugas</h2><div class="nv-checklist-item" data-checked="false"><input type="checkbox" class="nv-checklist-box"><div class="nv-checklist-text" contenteditable="true">Uji responsivitas di layar ponsel dan desktop</div></div>'
+        },
+        {
+          id: 'tpl_daily',
+          title: 'Refleksi & Prioritas Harian',
+          desc: 'Tiga fokus utama hari ini dan ruang catatan bebas.',
+          tags: ['harian'],
+          html: '<h2>Prioritas Hari Ini</h2><div class="nv-checklist-item" data-checked="false"><input type="checkbox" class="nv-checklist-box"><div class="nv-checklist-text" contenteditable="true">Selesaikan pekerjaan inti pertama sebelum siang</div></div><div class="nv-checklist-item" data-checked="false"><input type="checkbox" class="nv-checklist-box"><div class="nv-checklist-text" contenteditable="true">Rapikan catatan ide dan tindak lanjut</div></div><h2>Catatan Bebas</h2><p>Tuliskan pemikiran atau pengamatan penting hari ini.</p>'
+        },
+        {
+          id: 'tpl_rfc',
+          title: 'Arsitektur Teknis (RFC)',
+          desc: 'Desain sistem, alur data, dan catatan pengujian.',
+          tags: ['teknis', 'rfc'],
+          html: '<h2>Ringkasan Arsitektur</h2><p>Deskripsi singkat rancangan sistem dan alur penyimpanan lokal.</p><pre><code>Editor ──▶ Sanitasi HTML ──▶ Penyimpanan Lokal\n                                   │\n                                   ▼\n                         Riwayat Versi &amp; JSON</code></pre>'
+        }
+      ];
+
+      /* ========================================================================
+         4. PENYIMPANAN FAIL-SAFE (IndexedDB + localStorage + Memori Sesi)
+         ======================================================================== */
+      function FailSafeStore() {
+        this.prefix = 'nv_pro_';
+        this.mem = {};
+        this.hasLocal = false;
+        this.db = null;
+
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem('__nv_chk__', '1');
+            window.localStorage.removeItem('__nv_chk__');
+            this.hasLocal = true;
+          }
+        } catch (e) {
+          this.hasLocal = false;
+        }
+
+        var self = this;
+        try {
+          if (window.indexedDB) {
+            var req = window.indexedDB.open('finoratech_note_vector', 1);
+            req.onupgradeneeded = function (ev) {
+              var db = ev.target.result;
+              if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
+            };
+            req.onsuccess = function (ev) {
+              self.db = ev.target.result;
+            };
+          }
+        } catch (e) {}
+      }
+
+      FailSafeStore.prototype.read = function (key, fallback) {
+        if (this.hasLocal) {
+          try {
+            var raw = window.localStorage.getItem(this.prefix + key);
+            if (raw !== null) {
+              var parsed = JSON.parse(raw);
+              this.mem[key] = parsed;
+              return parsed;
+            }
+          } catch (e) {}
+        }
+        return this.mem.hasOwnProperty(key) ? this.mem[key] : fallback;
+      };
+
+      FailSafeStore.prototype.write = function (key, value) {
+        this.mem[key] = value;
+        var ok = true;
+        if (this.hasLocal) {
+          try {
+            window.localStorage.setItem(this.prefix + key, JSON.stringify(value));
+          } catch (e) {
+            ok = false;
+          }
+        }
+        if (this.db) {
+          try {
+            var tx = this.db.transaction('kv', 'readwrite');
+            tx.objectStore('kv').put(value, key);
+          } catch (e) {}
+        }
+        return ok;
+      };
+
+      FailSafeStore.prototype.clearAll = function () {
+        this.mem = {};
+        var keys = ['settings', 'notebooks', 'notes', 'versions'];
+        for (var i = 0; i < keys.length; i++) {
+          if (this.hasLocal) {
+            try { window.localStorage.removeItem(this.prefix + keys[i]); } catch (e) {}
+          }
+          if (this.db) {
+            try {
+              var tx = this.db.transaction('kv', 'readwrite');
+              tx.objectStore('kv').delete(keys[i]);
+            } catch (e) {}
+          }
+        }
+      };
+
+      /* ========================================================================
+         5. DATA BAWAAN AWAL (NATURAL & IDIOMATIS)
+         ======================================================================== */
+      function buildSeedData() {
+        var now = Date.now();
+        var wsId = 'ws_personal';
+
+        var notebooks = [
+          { id: 'nb_strategy', workspaceId: wsId, name: 'Kerja & Strategi' },
+          { id: 'nb_personal', workspaceId: wsId, name: 'Catatan Pribadi' },
+          { id: 'nb_ideas', workspaceId: wsId, name: 'Ide & Riset' }
+        ];
+
+        var notes = [
+          {
+            id: 'note_welcome',
+            workspaceId: wsId,
+            notebookId: 'nb_personal',
+            title: 'Selamat Datang di Note Vector',
+            tags: ['panduan'],
+            pinned: true,
+            favorite: true,
+            trashed: false,
+            createdAt: now - 86400000 * 2,
+            updatedAt: now - 60000,
+            content: '<p>Mulai menulis dengan jernih. Gunakan pintasan Markdown seperti <code># </code> untuk judul, <code>- </code> untuk daftar poin, atau <code>[] </code> untuk daftar tugas interaktif.</p><h2>Langkah Cepat</h2><div class="nv-checklist-item" data-checked="true"><input type="checkbox" class="nv-checklist-box" checked><div class="nv-checklist-text" contenteditable="true">Coba buka salah satu catatan dan mulai mengetik</div></div><div class="nv-checklist-item" data-checked="false"><input type="checkbox" class="nv-checklist-box"><div class="nv-checklist-text" contenteditable="true">Pilih tema warna atau atur kunci PIN di menu Pengaturan</div></div>'
+          },
+          {
+            id: 'note_roadmap',
+            workspaceId: wsId,
+            notebookId: 'nb_strategy',
+            title: 'Peta Jalan Produk & Arsitektur',
+            tags: ['produk', 'strategi'],
+            pinned: true,
+            favorite: false,
+            trashed: false,
+            createdAt: now - 86400000,
+            updatedAt: now - 7200000,
+            content: '<h2>Prinsip Desain</h2><p>Fokus pada kecepatan buka instan, penyimpanan lokal yang aman, dan pengalaman menulis jangka panjang tanpa gangguan visual.</p><blockquote>"Antarmuka yang tenang membantu pikiran bekerja lebih tajam."</blockquote>'
+          },
+          {
+            id: 'note_weekly',
+            workspaceId: wsId,
+            notebookId: 'nb_strategy',
+            title: 'Ringkasan Evaluasi Mingguan',
+            tags: ['mingguan'],
+            pinned: false,
+            favorite: true,
+            trashed: false,
+            createdAt: now - 86400000,
+            updatedAt: now - 86400000,
+            content: '<h2>Fokus Pekan Ini</h2><ul><li>Menyederhanakan alur pencatatan harian</li><li>Mengaktifkan perlindungan PIN pada perangkat seluler</li><li>Mencadangkan arsip catatan ke format JSON</li></ul>'
+          }
+        ];
+
+        var settings = {
+          theme: 'amoled',
+          editorFont: 'sans',
+          editorSize: 16,
+          activeWorkspaceId: wsId,
+          workspaces: [{ id: wsId, name: 'Ruang Kerja Pribadi' }],
+          security: {
+            enabled: false,
+            mode: 'pin',
+            pinLength: 4,
+            salt: '',
+            hash: '',
+            autoLock: 'startup'
+          }
+        };
+
+        return { notebooks: notebooks, notes: notes, settings: settings };
+      }
+
+      /* ========================================================================
+         6. KONTROLER APLIKASI NOTE VECTOR
+         ======================================================================== */
+      function NoteVectorApp() {
+        var self = this;
+        this.store = new FailSafeStore();
+        var seed = buildSeedData();
+
+        var savedSettings = this.store.read('settings', null);
+        var savedNotebooks = this.store.read('notebooks', null);
+        var savedNotes = this.store.read('notes', null);
+        var savedVersions = this.store.read('versions', null);
+
+        var mergedSettings = Object.assign({}, seed.settings, savedSettings || {});
+        mergedSettings.security = Object.assign({}, seed.settings.security, (savedSettings && savedSettings.security) ? savedSettings.security : {});
+        if (!Array.isArray(mergedSettings.workspaces) || mergedSettings.workspaces.length === 0) {
+          mergedSettings.workspaces = seed.settings.workspaces;
+          mergedSettings.activeWorkspaceId = seed.settings.activeWorkspaceId;
+        }
+
+        this.state = {
+          settings: mergedSettings,
+          notebooks: Array.isArray(savedNotebooks) && savedNotebooks.length > 0 ? savedNotebooks : seed.notebooks,
+          notes: Array.isArray(savedNotes) ? savedNotes : seed.notes,
+          versions: Array.isArray(savedVersions) ? savedVersions : [],
+          view: 'notes', // 'notes' | 'templates' | 'settings'
+          filter: 'all', // 'all' | 'pinned' | 'favorites' | 'trash' | 'notebook'
+          filterNbId: null,
+          sortBy: 'updatedAt',
+          searchQuery: '',
+          activeNoteId: null,
+          mobileEditorOpen: false,
+          focusMode: false,
+          isLocked: Boolean(mergedSettings.security.enabled && mergedSettings.security.hash && mergedSettings.security.autoLock !== 'manual'),
+          lockPinInput: '',
+          lockError: '',
+          lockShowPass: false,
+          lastActivityAt: Date.now(),
+          lastSnapshotSig: ''
+        };
+
+        if (!savedSettings) this.saveAll();
+
+        this.debouncedSave = Utils.debounce(function () {
+          self.persistActiveEditor();
+        }, 450);
+      }
+
+      NoteVectorApp.prototype.saveAll = function () {
+        this.store.write('settings', this.state.settings);
+        this.store.write('notebooks', this.state.notebooks);
+        this.store.write('notes', this.state.notes);
+        this.store.write('versions', this.state.versions);
+      };
+
+      NoteVectorApp.prototype.applyTokens = function () {
+        var s = this.state.settings;
+        var root = document.documentElement;
+        var theme = Themes.find(function (t) { return t.id === s.theme; }) || Themes[0];
+        root.setAttribute('data-theme', theme.id);
+
+        var fontMap = {
+          sans: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+          serif: 'Georgia, Cambria, "Times New Roman", Times, serif',
+          mono: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace'
+        };
+        root.style.setProperty('--font-editor', fontMap[s.editorFont] || fontMap.sans);
+        root.style.setProperty('--editor-size', (s.editorSize || 16) + 'px');
+
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme.bg);
+      };
+
+      NoteVectorApp.prototype.toast = function (msg, actionLabel, actionFn) {
+        var box = document.getElementById('toast-box');
+        if (!box) return;
+        var el = document.createElement('div');
+        el.className = 'nv-toast';
+        el.innerHTML =
+          '<span>' + Utils.escapeHTML(msg) + '</span>' +
+          (actionLabel ? '<button type="button" class="t-act" style="color:var(--accent-hover);font-weight:700;">' + Utils.escapeHTML(actionLabel) + '</button>' : '');
+        if (actionLabel && typeof actionFn === 'function') {
+          el.querySelector('.t-act').onclick = function () {
+            actionFn();
+            if (el.parentNode) el.parentNode.removeChild(el);
+          };
+        }
+        box.appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, actionLabel ? 4200 : 2400);
+      };
+
+      NoteVectorApp.prototype.getActiveWorkspace = function () {
+        var s = this.state.settings;
+        return s.workspaces.find(function (w) { return w.id === s.activeWorkspaceId; }) || s.workspaces[0];
+      };
+
+      NoteVectorApp.prototype.getWorkspaceNotebooks = function () {
+        var wsId = this.getActiveWorkspace().id;
+        return this.state.notebooks.filter(function (nb) { return nb.workspaceId === wsId; });
+      };
+
+      NoteVectorApp.prototype.getWorkspaceNotes = function (trashedOnly) {
+        var wsId = this.getActiveWorkspace().id;
+        return this.state.notes.filter(function (n) {
+          return n.workspaceId === wsId && (trashedOnly ? Boolean(n.trashed) : !n.trashed);
+        });
+      };
+
+      NoteVectorApp.prototype.getVisibleNotes = function () {
+        var self = this;
+        var f = this.state.filter;
+        var list = f === 'trash' ? this.getWorkspaceNotes(true) : this.getWorkspaceNotes(false);
+
+        if (f === 'pinned') list = list.filter(function (n) { return n.pinned; });
+        else if (f === 'favorites') list = list.filter(function (n) { return n.favorite; });
+        else if (f === 'notebook' && this.state.filterNbId) {
+          list = list.filter(function (n) { return n.notebookId === self.state.filterNbId; });
+        }
+
+        var q = this.state.searchQuery.trim().toLowerCase();
+        if (q) {
+          list = list.filter(function (n) {
+            return (
+              (n.title || '').toLowerCase().indexOf(q) >= 0 ||
+              Utils.stripHTML(n.content).toLowerCase().indexOf(q) >= 0 ||
+              (n.tags || []).some(function (t) { return t.toLowerCase().indexOf(q) >= 0; })
+            );
+          });
+        }
+
+        var sortBy = this.state.sortBy;
+        return list.slice().sort(function (a, b) {
+          if (f !== 'trash' && a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+          if (sortBy === 'title') return (a.title || 'Tanpa judul').localeCompare(b.title || 'Tanpa judul');
+          return (b.updatedAt || 0) - (a.updatedAt || 0);
+        });
+      };
+
+      NoteVectorApp.prototype.getActiveNote = function () {
+        var self = this;
+        if (!this.state.activeNoteId) return null;
+        return this.state.notes.find(function (n) { return n.id === self.state.activeNoteId; }) || null;
+      };
+
+      /* ========================================================================
+         7. AKSI CATATAN, VERSI & KEAMANAN PIN
+         ======================================================================== */
+      NoteVectorApp.prototype.createNote = function (overrides) {
+        overrides = overrides || {};
+        var wsId = this.getActiveWorkspace().id;
+        var nbs = this.getWorkspaceNotebooks();
+        var defaultNb = nbs[0];
+        if (!defaultNb) {
+          defaultNb = { id: Utils.uid('nb'), workspaceId: wsId, name: 'Catatan Pribadi' };
+          this.state.notebooks.push(defaultNb);
+        }
+
+        var now = Date.now();
+        var note = {
+          id: Utils.uid('note'),
+          workspaceId: wsId,
+          notebookId: overrides.notebookId || (this.state.filter === 'notebook' && this.state.filterNbId ? this.state.filterNbId : defaultNb.id),
+          title: overrides.title || '',
+          tags: overrides.tags ? overrides.tags.slice() : [],
+          pinned: this.state.filter === 'pinned',
+          favorite: this.state.filter === 'favorites',
+          trashed: false,
+          createdAt: now,
+          updatedAt: now,
+          content: overrides.content || '<p><br></p>'
+        };
+
+        this.state.notes.unshift(note);
+        this.saveAll();
+
+        this.state.view = 'notes';
+        if (this.state.filter === 'trash') this.state.filter = 'all';
+        this.state.activeNoteId = note.id;
+        this.state.mobileEditorOpen = true;
+        this.state.lastSnapshotSig = note.title + '::' + note.content;
+        this.render();
+
+        setTimeout(function () {
+          var el = document.getElementById('ed-title');
+          if (el) el.focus();
+        }, 40);
+      };
+
+      NoteVectorApp.prototype.openNote = function (noteId) {
+        var note = this.state.notes.find(function (n) { return n.id === noteId; });
+        if (!note) return;
+        this.state.view = 'notes';
+        this.state.activeNoteId = note.id;
+        this.state.mobileEditorOpen = true;
+        this.state.lastSnapshotSig = note.title + '::' + note.content;
+        this.render();
+      };
+
+      NoteVectorApp.prototype.persistActiveEditor = function () {
+        var note = this.getActiveNote();
+        if (!note || note.trashed) return;
+        var titleEl = document.getElementById('ed-title');
+        var bodyEl = document.getElementById('ed-body');
+        if (!titleEl || !bodyEl) return;
+
+        var checks = bodyEl.querySelectorAll('.nv-checklist-item');
+        for (var i = 0; i < checks.length; i++) {
+          var cb = checks[i].querySelector('input[type="checkbox"]');
+          if (cb) {
+            if (cb.checked) {
+              cb.setAttribute('checked', 'checked');
+              checks[i].setAttribute('data-checked', 'true');
+            } else {
+              cb.removeAttribute('checked');
+              checks[i].setAttribute('data-checked', 'false');
+            }
+          }
+        }
+
+        note.title = titleEl.value;
+        note.content = Utils.sanitizeHTML(bodyEl.innerHTML);
+        note.updatedAt = Date.now();
+        this.saveAll();
+
+        var statusEl = document.getElementById('ed-status');
+        if (statusEl) statusEl.textContent = 'Tersimpan';
+
+        var cardTitle = document.querySelector('[data-row-title="' + note.id + '"]');
+        if (cardTitle) cardTitle.textContent = note.title || 'Judul catatan';
+
+        var sig = note.title + '::' + note.content;
+        if (Math.abs(sig.length - this.state.lastSnapshotSig.length) >= 120) {
+          this.captureVersion(note, 'Simpan otomatis');
+          this.state.lastSnapshotSig = sig;
+        }
+      };
+
+      NoteVectorApp.prototype.captureVersion = function (note, label) {
+        if (!note) return;
+        this.state.versions.unshift({
+          id: Utils.uid('ver'),
+          noteId: note.id,
+          title: note.title || 'Judul catatan',
+          content: note.content,
+          label: label || 'Rekaman manual',
+          createdAt: Date.now()
+        });
+        if (this.state.versions.length > 60) this.state.versions = this.state.versions.slice(0, 60);
+        this.saveAll();
+      };
+
+      NoteVectorApp.prototype.lockNow = function (silent) {
+        var sec = this.state.settings.security;
+        if (!sec || !sec.enabled || !sec.hash) return;
+        this.persistActiveEditor();
+        this.closeSheet();
+        this.state.isLocked = true;
+        this.state.lockPinInput = '';
+        this.state.lockError = '';
+        this.state.lockShowPass = false;
+        this.renderLockScreen();
+        if (!silent) this.toast('Aplikasi dikunci');
+      };
+
+      NoteVectorApp.prototype.tryUnlock = function (secret) {
+        var sec = this.state.settings.security;
+        if (!sec || !sec.enabled || !sec.hash) {
+          this.state.isLocked = false;
+          this.renderLockScreen();
+          return true;
+        }
+        if (Utils.hashSecret(secret, sec.salt) === sec.hash) {
+          this.state.isLocked = false;
+          this.state.lockPinInput = '';
+          this.state.lockError = '';
+          this.state.lastActivityAt = Date.now();
+          this.renderLockScreen();
+          this.render();
+          this.toast('Kunci dibuka');
+          return true;
+        }
+        this.state.lockPinInput = '';
+        this.state.lockError = sec.mode === 'pin' ? 'PIN salah. Coba lagi.' : 'Sandi salah. Periksa kembali.';
+        this.renderLockScreen(true);
+        return false;
+      };
+
+      /* ========================================================================
+         8. BOTTOM SHEET SELULER & DIALOG ELEGAN
+         ======================================================================== */
+      NoteVectorApp.prototype.openSheet = function (html) {
+        var self = this;
+        var root = document.getElementById('sheet-root');
+        if (!root) return;
+        root.innerHTML =
+          '<div class="nv-sheet-backdrop" id="nv-sheet-bg">' +
+            '<div class="nv-sheet-panel" role="dialog" aria-modal="true">' +
+              '<div class="nv-sheet-handle"></div>' +
+              html +
+            '</div>' +
+          '</div>';
+        document.getElementById('nv-sheet-bg').onclick = function (e) {
+          if (e.target.id === 'nv-sheet-bg') self.closeSheet();
+        };
+      };
+
+      NoteVectorApp.prototype.closeSheet = function () {
+        var root = document.getElementById('sheet-root');
+        if (root) root.innerHTML = '';
+      };
+
+      NoteVectorApp.prototype.openWorkspaceSheet = function () {
+        var self = this;
+        var s = this.state.settings;
+        var items = s.workspaces.map(function (w) {
+          var active = w.id === s.activeWorkspaceId;
+          return (
+            '<button type="button" data-pick-ws="' + w.id + '" class="nv-sheet-action" style="justify-content:space-between;">' +
+              '<span style="font-weight:' + (active ? '700' : '500') + ';color:' + (active ? 'var(--accent-hover)' : 'var(--ink-primary)') + ';">' + Utils.escapeHTML(w.name) + '</span>' +
+              (active ? '<span style="color:var(--accent);">' + Icons.check + '</span>' : '') +
+            '</button>'
+          );
+        }).join('');
+
+        this.openSheet(
+          '<div style="padding:12px 16px;border-bottom:1px solid var(--border-hairline);display:flex;justify-content:space-between;align-items:center;">' +
+            '<strong style="font-size:15px;">Ruang Kerja</strong>' +
+            '<button type="button" id="sh-close" class="nv-icon-btn">' + Icons.close + '</button>' +
+          '</div>' +
+          '<div style="overflow-y:auto;">' + items + '</div>' +
+          '<form id="ws-add-form" style="padding:14px 16px;border-top:1px solid var(--border-hairline);display:flex;gap:8px;">' +
+            '<input type="text" id="ws-new-name" required class="nv-input" placeholder="Nama ruang kerja baru..." />' +
+            '<button type="submit" class="nv-btn nv-btn-primary">Tambah</button>' +
+          '</form>'
+        );
+
+        document.getElementById('sh-close').onclick = function () { self.closeSheet(); };
+        document.querySelectorAll('[data-pick-ws]').forEach(function (btn) {
+          btn.onclick = function () {
+            self.state.settings.activeWorkspaceId = btn.getAttribute('data-pick-ws');
+            self.state.activeNoteId = null;
+            self.state.filter = 'all';
+            self.state.filterNbId = null;
+            self.saveAll();
+            self.closeSheet();
+            self.render();
+          };
+        });
+        document.getElementById('ws-add-form').onsubmit = function (e) {
+          e.preventDefault();
+          var name = document.getElementById('ws-new-name').value.trim();
+          if (!name) return;
+          var ws = { id: Utils.uid('ws'), name: name };
+          self.state.settings.workspaces.push(ws);
+          self.state.settings.activeWorkspaceId = ws.id;
+          self.state.notebooks.push({ id: Utils.uid('nb'), workspaceId: ws.id, name: 'Catatan Pribadi' });
+          self.saveAll();
+          self.closeSheet();
+          self.render();
+          self.toast('Ruang kerja dibuat');
+        };
+      };
+
+      NoteVectorApp.prototype.openMoreSheet = function () {
+        var self = this;
+        var trashCount = this.getWorkspaceNotes(true).length;
+        this.openSheet(
+          '<div style="padding:12px 16px;border-bottom:1px solid var(--border-hairline);display:flex;justify-content:space-between;align-items:center;">' +
+            '<strong style="font-size:15px;">Opsi Catatan</strong>' +
+            '<button type="button" id="more-close" class="nv-icon-btn">' + Icons.close + '</button>' +
+          '</div>' +
+          '<div>' +
+            '<button type="button" id="act-sort" class="nv-sheet-action">' +
+              '<span>Urutkan: <strong>' + (this.state.sortBy === 'updatedAt' ? 'Terbaru Diubah' : 'Judul A–Z') + '</strong></span>' +
+            '</button>' +
+            '<button type="button" id="act-import-md" class="nv-sheet-action"><span>Impor File Markdown (.md)</span></button>' +
+            '<button type="button" id="act-goto-tpl" class="nv-sheet-action"><span>Buka Templat Dokumen</span></button>' +
+            '<button type="button" id="act-goto-trash" class="nv-sheet-action" style="justify-content:space-between;">' +
+              '<span>Sampah</span>' +
+              '<span style="font-size:12px;color:var(--ink-muted);">' + trashCount + '</span>' +
+            '</button>' +
+          '</div>'
+        );
+
+        document.getElementById('more-close').onclick = function () { self.closeSheet(); };
+        document.getElementById('act-sort').onclick = function () {
+          self.state.sortBy = self.state.sortBy === 'updatedAt' ? 'title' : 'updatedAt';
+          self.closeSheet();
+          self.render();
+        };
+        document.getElementById('act-goto-tpl').onclick = function () {
+          self.state.view = 'templates';
+          self.closeSheet();
+          self.render();
+        };
+        document.getElementById('act-goto-trash').onclick = function () {
+          self.state.view = 'notes';
+          self.state.filter = 'trash';
+          self.state.filterNbId = null;
+          self.closeSheet();
+          self.render();
+        };
+        document.getElementById('act-import-md').onclick = function () {
+          self.openImportMarkdownSheet();
+        };
+      };
+
+      NoteVectorApp.prototype.openNotebooksSheet = function () {
+        var self = this;
+        var nbs = this.getWorkspaceNotebooks();
+        var notes = this.getWorkspaceNotes(false);
+        var list = nbs.map(function (nb) {
+          var cnt = notes.filter(function (n) { return n.notebookId === nb.id; }).length;
+          var active = self.state.filter === 'notebook' && self.state.filterNbId === nb.id;
+          return (
+            '<button type="button" data-pick-nb="' + nb.id + '" class="nv-sheet-action" style="justify-content:space-between;">' +
+              '<span style="display:flex;align-items:center;gap:10px;color:' + (active ? 'var(--accent-hover)' : 'var(--ink-primary)') + ';font-weight:' + (active ? '700' : '500') + ';">' + Icons.book + '<span>' + Utils.escapeHTML(nb.name) + '</span></span>' +
+              '<span style="font-size:12px;color:var(--ink-muted);">' + cnt + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        this.openSheet(
+          '<div style="padding:12px 16px;border-bottom:1px solid var(--border-hairline);display:flex;justify-content:space-between;align-items:center;">' +
+            '<strong style="font-size:15px;">Buku Catatan</strong>' +
+            '<button type="button" id="nb-sh-close" class="nv-icon-btn">' + Icons.close + '</button>' +
+          '</div>' +
+          '<div style="overflow-y:auto;">' + list + '</div>' +
+          '<form id="nb-sh-form" style="padding:14px 16px;border-top:1px solid var(--border-hairline);display:flex;gap:8px;">' +
+            '<input type="text" id="nb-sh-name" required class="nv-input" placeholder="Nama buku catatan baru..." />' +
+            '<button type="submit" class="nv-btn nv-btn-primary">Buat</button>' +
+          '</form>'
+        );
+
+        document.getElementById('nb-sh-close').onclick = function () { self.closeSheet(); };
+        document.querySelectorAll('[data-pick-nb]').forEach(function (btn) {
+          btn.onclick = function () {
+            self.state.view = 'notes';
+            self.state.filter = 'notebook';
+            self.state.filterNbId = btn.getAttribute('data-pick-nb');
+            self.state.mobileEditorOpen = false;
+            self.closeSheet();
+            self.render();
+          };
+        });
+        document.getElementById('nb-sh-form').onsubmit = function (e) {
+          e.preventDefault();
+          var name = document.getElementById('nb-sh-name').value.trim();
+          if (!name) return;
+          var nb = { id: Utils.uid('nb'), workspaceId: self.getActiveWorkspace().id, name: name };
+          self.state.notebooks.push(nb);
+          self.saveAll();
+          self.closeSheet();
+          self.render();
+          self.toast('Buku catatan dibuat');
+        };
+      };
+
+      NoteVectorApp.prototype.openNoteActionSheet = function (noteId) {
+        var self = this;
+        var note = this.state.notes.find(function (n) { return n.id === noteId; });
+        if (!note) return;
+
+        var actionsHTML = note.trashed
+          ? '<button type="button" id="na-restore" class="nv-sheet-action" style="color:var(--success);"><span>Pulihkan Catatan</span></button>' +
+            '<button type="button" id="na-perm" class="nv-sheet-action" style="color:#F87171;"><span>Hapus Permanen</span></button>'
+          : '<button type="button" id="na-pin" class="nv-sheet-action">' + Icons.pin + '<span>' + (note.pinned ? 'Lepas Sematan' : 'Sematkan di Atas') + '</span></button>' +
+            '<button type="button" id="na-fav" class="nv-sheet-action">' + Icons.star + '<span>' + (note.favorite ? 'Hapus dari Favorit' : 'Tandai Favorit') + '</span></button>' +
+            '<button type="button" id="na-dup" class="nv-sheet-action">' + Icons.copy + '<span>Duplikat Catatan</span></button>' +
+            '<button type="button" id="na-md" class="nv-sheet-action">' + Icons.download + '<span>Unduh sebagai Markdown (.md)</span></button>' +
+            '<button type="button" id="na-trash" class="nv-sheet-action" style="color:#F87171;">' + Icons.trash + '<span>Hapus ke Sampah</span></button>';
+
+        this.openSheet(
+          '<div style="padding:12px 16px;border-bottom:1px solid var(--border-hairline);display:flex;justify-content:space-between;align-items:center;gap:10px;">' +
+            '<strong style="font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + Utils.escapeHTML(note.title || 'Judul catatan') + '</strong>' +
+            '<button type="button" id="na-close" class="nv-icon-btn">' + Icons.close + '</button>' +
+          '</div>' +
+          '<div>' + actionsHTML + '</div>'
+        );
+
+        document.getElementById('na-close').onclick = function () { self.closeSheet(); };
+
+        if (note.trashed) {
+          document.getElementById('na-restore').onclick = function () {
+            note.trashed = false;
+            note.updatedAt = Date.now();
+            self.saveAll();
+            self.closeSheet();
+            self.render();
+            self.toast('Catatan dipulihkan');
+          };
+          document.getElementById('na-perm').onclick = function () {
+            self.state.notes = self.state.notes.filter(function (x) { return x.id !== note.id; });
+            if (self.state.activeNoteId === note.id) self.state.activeNoteId = null;
+            self.saveAll();
+            self.closeSheet();
+            self.render();
+            self.toast('Dihapus permanen');
+          };
+        } else {
+          document.getElementById('na-pin').onclick = function () {
+            note.pinned = !note.pinned;
+            note.updatedAt = Date.now();
+            self.saveAll();
+            self.closeSheet();
+            self.render();
+          };
+          document.getElementById('na-fav').onclick = function () {
+            note.favorite = !note.favorite;
+            note.updatedAt = Date.now();
+            self.saveAll();
+            self.closeSheet();
+            self.render();
+          };
+          document.getElementById('na-dup').onclick = function () {
+            var copy = Object.assign({}, note, {
+              id: Utils.uid('note'),
+              title: (note.title || 'Judul catatan') + ' (Salinan)',
+              pinned: false,
+              createdAt: Date.now(),
+              updatedAt: Date.now()
+            });
+            self.state.notes.unshift(copy);
+            self.saveAll();
+            self.closeSheet();
+            self.render();
+            self.toast('Catatan diduplikasi');
+          };
+          document.getElementById('na-md').onclick = function () {
+            var mdText = '# ' + (note.title || 'Judul catatan') + '\n\n' + Utils.stripHTML(note.content);
+            try {
+              var blob = new Blob([mdText], { type: 'text/markdown' });
+              var url = URL.createObjectURL(blob);
+              var a = document.createElement('a');
+              a.href = url;
+              a.download = (note.title || 'catatan').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.md';
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              URL.revokeObjectURL(url);
+            } catch (e) {}
+            self.closeSheet();
+            self.toast('File .md diunduh');
+          };
+          document.getElementById('na-trash').onclick = function () {
+            note.trashed = true;
+            note.pinned = false;
+            if (self.state.activeNoteId === note.id) {
+              self.state.activeNoteId = null;
+              self.state.mobileEditorOpen = false;
+            }
+            self.saveAll();
+            self.closeSheet();
+            self.render();
+            self.toast('Dipindahkan ke Sampah', 'Urungkan', function () {
+              note.trashed = false;
+              self.saveAll();
+              self.render();
+            });
+          };
+        }
+      };
+
+      NoteVectorApp.prototype.openImportMarkdownSheet = function () {
+        var self = this;
+        this.openSheet(
+          '<div style="padding:12px 16px;border-bottom:1px solid var(--border-hairline);display:flex;justify-content:space-between;align-items:center;">' +
+            '<strong style="font-size:15px;">Impor Markdown (.md)</strong>' +
+            '<button type="button" id="imd-close" class="nv-icon-btn">' + Icons.close + '</button>' +
+          '</div>' +
+          '<form id="imd-form" style="padding:16px;display:flex;flex-direction:column;gap:12px;">' +
+            '<input type="file" id="imd-file" accept=".md,.txt,text/markdown,text/plain" style="font-size:12px;" />' +
+            '<input type="text" id="imd-title" class="nv-input" placeholder="Judul catatan..." />' +
+            '<textarea id="imd-body" rows="5" required class="nv-textarea" placeholder="Tempel teks Markdown di sini..."></textarea>' +
+            '<button type="submit" class="nv-btn nv-btn-primary" style="width:100%;">Buat Catatan</button>' +
+          '</form>'
+        );
+
+        document.getElementById('imd-close').onclick = function () { self.closeSheet(); };
+        document.getElementById('imd-file').onchange = function (e) {
+          var f = e.target.files && e.target.files[0];
+          if (!f) return;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            document.getElementById('imd-title').value = f.name.replace(/\.(md|txt)$/i, '');
+            document.getElementById('imd-body').value = ev.target.result;
+          };
+          reader.readAsText(f);
+        };
+        document.getElementById('imd-form').onsubmit = function (e) {
+          e.preventDefault();
+          var title = document.getElementById('imd-title').value.trim() || 'Catatan Impor';
+          var raw = document.getElementById('imd-body').value;
+          var html = raw.split('\n').map(function (line) {
+            var esc = Utils.escapeHTML(line);
+            if (line.indexOf('### ') === 0) return '<h3>' + esc.slice(4) + '</h3>';
+            if (line.indexOf('## ') === 0) return '<h2>' + esc.slice(3) + '</h2>';
+            if (line.indexOf('# ') === 0) return '<h1>' + esc.slice(2) + '</h1>';
+            if (line.indexOf('- ') === 0) return '<ul><li>' + esc.slice(2) + '</li></ul>';
+            if (line.indexOf('> ') === 0) return '<blockquote>' + esc.slice(2) + '</blockquote>';
+            return esc ? '<p>' + esc + '</p>' : '<p><br></p>';
+          }).join('');
+          self.closeSheet();
+          self.createNote({ title: title, content: html, tags: ['markdown'] });
+        };
+      };
+
+      /* ========================================================================
+         9. SHEET PENGATURAN PIN / SANDI & LAYAR KUNCI
+         ======================================================================== */
+      NoteVectorApp.prototype.openSecuritySheet = function (isChanging) {
+        var self = this;
+        var cur = this.state.settings.security;
+        var mode = cur.mode || 'pin';
+        var pinLen = cur.pinLength || 4;
+
+        this.openSheet(
+          '<div style="padding:12px 16px;border-bottom:1px solid var(--border-hairline);display:flex;justify-content:space-between;align-items:center;">' +
+            '<strong style="font-size:15px;">' + (isChanging ? 'Ubah PIN / Sandi' : 'Atur PIN / Sandi Keamanan') + '</strong>' +
+            '<button type="button" id="sec-s-close" class="nv-icon-btn">' + Icons.close + '</button>' +
+          '</div>' +
+          '<form id="sec-s-form" style="padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;font-size:13px;">' +
+            (isChanging ? '<input type="password" id="sec-old" required class="nv-input" placeholder="PIN atau sandi saat ini" />' : '') +
+            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">' +
+              '<button type="button" id="m-pin" class="nv-btn">PIN Angka (4–6)</button>' +
+              '<button type="button" id="m-pass" class="nv-btn">Sandi Teks</button>' +
+            '</div>' +
+            '<div id="len-row" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">' +
+              '<button type="button" data-pl="4" class="nv-btn nv-btn-surface">4 Digit</button>' +
+              '<button type="button" data-pl="5" class="nv-btn nv-btn-surface">5 Digit</button>' +
+              '<button type="button" data-pl="6" class="nv-btn nv-btn-surface">6 Digit</button>' +
+            '</div>' +
+            '<input type="password" id="sec-n1" required class="nv-input" placeholder="PIN baru" />' +
+            '<input type="password" id="sec-n2" required class="nv-input" placeholder="Ulangi PIN baru" />' +
+            '<div id="sec-s-err" style="display:none;color:#F87171;font-size:12px;"></div>' +
+            '<button type="submit" class="nv-btn nv-btn-primary" style="width:100%;">Simpan Kunci</button>' +
+          '</form>'
+        );
+
+        var bPin = document.getElementById('m-pin');
+        var bPass = document.getElementById('m-pass');
+        var lenRow = document.getElementById('len-row');
+        var n1 = document.getElementById('sec-n1');
+        var n2 = document.getElementById('sec-n2');
+        var errBox = document.getElementById('sec-s-err');
+
+        var syncUI = function () {
+          bPin.style.background = mode === 'pin' ? 'var(--accent-muted)' : 'var(--bg-surface)';
+          bPin.style.color = mode === 'pin' ? 'var(--accent-hover)' : 'var(--ink-secondary)';
+          bPass.style.background = mode === 'password' ? 'var(--accent-muted)' : 'var(--bg-surface)';
+          bPass.style.color = mode === 'password' ? 'var(--accent-hover)' : 'var(--ink-secondary)';
+          lenRow.style.display = mode === 'pin' ? 'grid' : 'none';
+
+          document.querySelectorAll('[data-pl]').forEach(function (b) {
+            var active = Number(b.getAttribute('data-pl')) === pinLen;
+            b.style.background = active ? 'var(--accent-muted)' : 'var(--bg-surface)';
+            b.style.color = active ? 'var(--accent-hover)' : 'var(--ink-secondary)';
+          });
+
+          if (mode === 'pin') {
+            n1.setAttribute('inputmode', 'numeric');
+            n1.setAttribute('maxlength', String(pinLen));
+            n1.placeholder = 'Masukkan ' + pinLen + ' digit angka';
+            n2.setAttribute('inputmode', 'numeric');
+            n2.setAttribute('maxlength', String(pinLen));
+            n2.placeholder = 'Ulangi ' + pinLen + ' digit angka';
+          } else {
+            n1.removeAttribute('inputmode');
+            n1.removeAttribute('maxlength');
+            n1.placeholder = 'Sandi minimal 4 karakter';
+            n2.removeAttribute('inputmode');
+            n2.removeAttribute('maxlength');
+            n2.placeholder = 'Ulangi sandi baru';
+          }
+          n1.value = '';
+          n2.value = '';
+          errBox.style.display = 'none';
+        };
+
+        syncUI();
+        bPin.onclick = function () { mode = 'pin'; syncUI(); };
+        bPass.onclick = function () { mode = 'password'; syncUI(); };
+        document.querySelectorAll('[data-pl]').forEach(function (b) {
+          b.onclick = function () { pinLen = Number(b.getAttribute('data-pl')); syncUI(); };
+        });
+        document.getElementById('sec-s-close').onclick = function () { self.closeSheet(); };
+
+        document.getElementById('sec-s-form').onsubmit = function (e) {
+          e.preventDefault();
+          errBox.style.display = 'none';
+          if (isChanging) {
+            var oldV = document.getElementById('sec-old').value;
+            if (Utils.hashSecret(oldV, cur.salt) !== cur.hash) {
+              errBox.textContent = 'PIN atau sandi saat ini salah.';
+              errBox.style.display = 'block';
+              return;
+            }
+          }
+          var v1 = n1.value;
+          var v2 = n2.value;
+          if (mode === 'pin') {
+            var rx = new RegExp('^[0-9]{' + pinLen + '}$');
+            if (!rx.test(v1)) {
+              errBox.textContent = 'PIN harus tepat ' + pinLen + ' digit angka.';
+              errBox.style.display = 'block';
+              return;
+            }
+          } else if (!v1 || v1.length < 4) {
+            errBox.textContent = 'Sandi minimal 4 karakter.';
+            errBox.style.display = 'block';
+            return;
+          }
+          if (v1 !== v2) {
+            errBox.textContent = 'Konfirmasi PIN / sandi tidak cocok.';
+            errBox.style.display = 'block';
+            return;
+          }
+
+          var salt = Utils.uid('salt');
+          self.state.settings.security = {
+            enabled: true,
+            mode: mode,
+            pinLength: pinLen,
+            salt: salt,
+            hash: Utils.hashSecret(v1, salt),
+            autoLock: cur.autoLock || 'startup'
+          };
+          self.saveAll();
+          self.closeSheet();
+          self.render();
+          self.toast('Kunci keamanan diaktifkan');
+        };
+      };
+
+      NoteVectorApp.prototype.openDisableSecuritySheet = function () {
+        var self = this;
+        var sec = this.state.settings.security;
+        this.openSheet(
+          '<div style="padding:12px 16px;border-bottom:1px solid var(--border-hairline);display:flex;justify-content:space-between;align-items:center;">' +
+            '<strong style="font-size:15px;color:#F87171;">Nonaktifkan Kunci</strong>' +
+            '<button type="button" id="dis-s-close" class="nv-icon-btn">' + Icons.close + '</button>' +
+          '</div>' +
+          '<form id="dis-s-form" style="padding:16px;display:flex;flex-direction:column;gap:12px;">' +
+            '<input type="password" id="dis-s-inp" required class="nv-input" placeholder="Masukkan PIN / sandi saat ini" />' +
+            '<div id="dis-s-err" style="display:none;color:#F87171;font-size:12px;"></div>' +
+            '<button type="submit" class="nv-btn nv-btn-danger" style="width:100%;">Nonaktifkan Kunci</button>' +
+          '</form>'
+        );
+        document.getElementById('dis-s-close').onclick = function () { self.closeSheet(); };
+        document.getElementById('dis-s-inp').focus();
+        document.getElementById('dis-s-form').onsubmit = function (e) {
+          e.preventDefault();
+          var v = document.getElementById('dis-s-inp').value;
+          if (Utils.hashSecret(v, sec.salt) !== sec.hash) {
+            var er = document.getElementById('dis-s-err');
+            er.textContent = 'PIN atau sandi salah.';
+            er.style.display = 'block';
+            return;
+          }
+          self.state.settings.security.enabled = false;
+          self.state.settings.security.hash = '';
+          self.state.settings.security.salt = '';
+          self.saveAll();
+          self.closeSheet();
+          self.render();
+          self.toast('Kunci keamanan dinonaktifkan');
+        };
+      };
+
+      NoteVectorApp.prototype.renderLockScreen = function (shake) {
+        var self = this;
+        var root = document.getElementById('lock-root');
+        if (!root) return;
+        var sec = this.state.settings.security;
+        if (!this.state.isLocked || !sec || !sec.enabled) {
+          root.innerHTML = '';
+          return;
+        }
+
+        var centerUI = '';
+        if (sec.mode === 'pin') {
+          var dots = '';
+          for (var i = 0; i < sec.pinLength; i++) {
+            var filled = i < this.state.lockPinInput.length;
+            dots += '<span style="width:13px;height:13px;border-radius:99px;border:1.5px solid ' + (filled ? 'var(--accent)' : 'var(--border-strong)') + ';background:' + (filled ? 'var(--accent)' : 'transparent') + ';display:inline-block;"></span>';
+          }
+          var keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'CLR', '0', 'DEL'];
+          var pad = keys.map(function (k) {
+            if (k === 'CLR') return '<button type="button" data-p-clr="1" class="nv-key" style="font-size:12px;color:var(--ink-secondary);">Hapus</button>';
+            if (k === 'DEL') return '<button type="button" data-p-del="1" class="nv-key">' + Icons.backspace + '</button>';
+            return '<button type="button" data-p-num="' + k + '" class="nv-key">' + k + '</button>';
+          }).join('');
+
+          centerUI =
+            '<div style="display:flex;flex-direction:column;align-items:center;gap:20px;width:100%;">' +
+              '<div class="' + (shake ? 'nv-shake' : '') + '" style="display:flex;gap:14px;">' + dots + '</div>' +
+              '<div style="font-size:12.5px;color:' + (this.state.lockError ? '#F87171' : 'var(--ink-muted)') + ';">' +
+                Utils.escapeHTML(this.state.lockError || ('Masukkan ' + sec.pinLength + ' digit PIN')) +
+              '</div>' +
+              '<div class="nv-keypad">' + pad + '</div>' +
+            '</div>';
+        } else {
+          centerUI =
+            '<form id="lk-pass-form" class="' + (shake ? 'nv-shake' : '') + '" style="width:100%;max-width:290px;display:flex;flex-direction:column;gap:12px;">' +
+              '<input type="' + (this.state.lockShowPass ? 'text' : 'password') + '" id="lk-pass-inp" required class="nv-input" placeholder="Masukkan sandi..." />' +
+              '<label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-secondary);">' +
+                '<input type="checkbox" id="lk-show-cb" ' + (this.state.lockShowPass ? 'checked' : '') + ' /> Tampilkan sandi' +
+              '</label>' +
+              (this.state.lockError ? '<div style="font-size:12px;color:#F87171;">' + Utils.escapeHTML(this.state.lockError) + '</div>' : '') +
+              '<button type="submit" class="nv-btn nv-btn-primary" style="width:100%;">Buka Kunci</button>' +
+            '</form>';
+        }
+
+        root.innerHTML =
+          '<div class="nv-lock-screen">' +
+            '<div style="padding-top:12px;">' + Icons.fullBrandLockup() + '</div>' +
+            '<div style="width:100%;display:flex;justify-content:center;">' + centerUI + '</div>' +
+            '<div style="text-align:center;font-size:11.5px;color:var(--ink-muted);">' +
+              '<button type="button" id="lk-emerg-btn" style="text-decoration:underline;color:var(--ink-muted);">Lupa PIN? Reset Darurat</button>' +
+            '</div>' +
+          '</div>';
+
+        root.querySelectorAll('[data-p-num]').forEach(function (b) {
+          b.onclick = function () {
+            if (self.state.lockPinInput.length >= sec.pinLength) return;
+            self.state.lockPinInput += b.getAttribute('data-p-num');
+            self.state.lockError = '';
+            self.renderLockScreen();
+            if (self.state.lockPinInput.length === sec.pinLength) {
+              var code = self.state.lockPinInput;
+              setTimeout(function () { self.tryUnlock(code); }, 90);
+            }
+          };
+        });
+
+        var clr = root.querySelector('[data-p-clr]');
+        if (clr) clr.onclick = function () { self.state.lockPinInput = ''; self.state.lockError = ''; self.renderLockScreen(); };
+        var del = root.querySelector('[data-p-del]');
+        if (del) del.onclick = function () { self.state.lockPinInput = self.state.lockPinInput.slice(0, -1); self.state.lockError = ''; self.renderLockScreen(); };
+
+        var pf = document.getElementById('lk-pass-form');
+        if (pf) {
+          var pi = document.getElementById('lk-pass-inp');
+          pi.focus();
+          document.getElementById('lk-show-cb').onchange = function (e) {
+            self.state.lockShowPass = e.target.checked;
+            var curText = pi.value;
+            self.renderLockScreen();
+            var nextPi = document.getElementById('lk-pass-inp');
+            if (nextPi) { nextPi.value = curText; nextPi.focus(); }
+          };
+          pf.onsubmit = function (e) { e.preventDefault(); self.tryUnlock(pi.value); };
+        }
+
+        var emBtn = document.getElementById('lk-emerg-btn');
+        if (emBtn) {
+          emBtn.onclick = function () {
+            emBtn.parentElement.innerHTML =
+              '<div style="background:var(--bg-secondary);border:1px solid var(--border-strong);border-radius:12px;padding:12px;max-width:280px;">' +
+                '<div style="font-size:11.5px;color:#FCA5A5;margin-bottom:8px;">Reset darurat menghapus seluruh catatan lokal dan membuka kunci. Lanjutkan?</div>' +
+                '<div style="display:flex;justify-content:flex-end;gap:8px;">' +
+                  '<button type="button" id="em-no" class="nv-btn nv-btn-surface" style="min-height:32px;padding:4px 10px;font-size:11.5px;">Batal</button>' +
+                  '<button type="button" id="em-yes" class="nv-btn nv-btn-danger" style="min-height:32px;padding:4px 10px;font-size:11.5px;">Reset &amp; Buka</button>' +
+                '</div>' +
+              '</div>';
+            document.getElementById('em-no').onclick = function () { self.renderLockScreen(); };
+            document.getElementById('em-yes').onclick = function () {
+              self.store.clearAll();
+              var fresh = buildSeedData();
+              self.state.settings = fresh.settings;
+              self.state.notebooks = fresh.notebooks;
+              self.state.notes = fresh.notes;
+              self.state.versions = [];
+              self.state.isLocked = false;
+              self.saveAll();
+              self.applyTokens();
+              self.renderLockScreen();
+              self.render();
+              self.toast('Aplikasi direset');
+            };
+          };
+        }
+      };
+
+      /* ========================================================================
+         10. RENDER TAMPILAN UTAMA: SIDEBAR DESKTOP, DAFTAR CATATAN, EDITOR, TEMPLAT & PENGATURAN
+         ======================================================================== */
+      NoteVectorApp.prototype.renderDesktopSidebar = function () {
+        var self = this;
+        var wsNotes = this.getWorkspaceNotes(false);
+        var trashCount = this.getWorkspaceNotes(true).length;
+        var nbs = this.getWorkspaceNotebooks();
+        var activeWs = this.getActiveWorkspace();
+
+        var nbRows = nbs.map(function (nb) {
+          var cnt = wsNotes.filter(function (n) { return n.notebookId === nb.id; }).length;
+          var active = self.state.view === 'notes' && self.state.filter === 'notebook' && self.state.filterNbId === nb.id;
+          return (
+            '<button type="button" data-nb="' + nb.id + '" class="nv-nav-row ' + (active ? 'active' : '') + '">' +
+              '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + Utils.escapeHTML(nb.name) + '</span>' +
+              '<span style="font-size:11.5px;opacity:0.7;">' + cnt + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        return (
+          '<aside class="nv-sidebar">' +
+            '<div style="height:52px;padding:0 12px;border-bottom:1px solid var(--border-hairline);display:flex;align-items:center;justify-content:space-between;">' +
+              '<button type="button" data-action="open-ws-sheet" class="nv-ws-trigger" style="padding:4px 6px;">' +
+                Icons.appIcon(24) +
+                '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:155px;">' + Utils.escapeHTML(activeWs.name) + ' ▾</span>' +
+              '</button>' +
+            '</div>' +
+            '<div style="padding:12px;">' +
+              '<button type="button" data-action="new-note" class="nv-btn nv-btn-primary" style="width:100%;">+ Catatan Baru</button>' +
+            '</div>' +
+            '<nav style="flex:1;padding:0 10px;overflow-y:auto;display:flex;flex-direction:column;gap:2px;">' +
+              '<button type="button" data-filter="all" class="nv-nav-row ' + (this.state.view === 'notes' && this.state.filter === 'all' ? 'active' : '') + '"><span>Semua Catatan</span><span style="font-size:11.5px;opacity:0.7;">' + wsNotes.length + '</span></button>' +
+              '<button type="button" data-filter="pinned" class="nv-nav-row ' + (this.state.view === 'notes' && this.state.filter === 'pinned' ? 'active' : '') + '"><span>Disematkan</span><span style="font-size:11.5px;opacity:0.7;">' + wsNotes.filter(function (n) { return n.pinned; }).length + '</span></button>' +
+              '<button type="button" data-filter="favorites" class="nv-nav-row ' + (this.state.view === 'notes' && this.state.filter === 'favorites' ? 'active' : '') + '"><span>Favorit</span><span style="font-size:11.5px;opacity:0.7;">' + wsNotes.filter(function (n) { return n.favorite; }).length + '</span></button>' +
+              '<div style="margin:10px 0 4px;padding:10px 8px 4px;border-top:1px solid var(--border-hairline);display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.05em;">' +
+                '<span>Buku Catatan</span>' +
+                '<button type="button" data-action="new-notebook" style="font-size:15px;color:var(--accent-hover);">+</button>' +
+              '</div>' +
+              nbRows +
+              '<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border-hairline);display:flex;flex-direction:column;gap:2px;">' +
+                '<button type="button" data-view="templates" class="nv-nav-row ' + (this.state.view === 'templates' ? 'active' : '') + '"><span>Templat</span></button>' +
+                '<button type="button" data-filter="trash" class="nv-nav-row ' + (this.state.view === 'notes' && this.state.filter === 'trash' ? 'active' : '') + '"><span>Sampah</span>' + (trashCount ? '<span style="font-size:11.5px;opacity:0.7;">' + trashCount + '</span>' : '') + '</button>' +
+                '<button type="button" data-view="settings" class="nv-nav-row ' + (this.state.view === 'settings' ? 'active' : '') + '"><span>Pengaturan</span></button>' +
+              '</div>' +
+            '</nav>' +
+          '</aside>'
+        );
+      };
+
+      NoteVectorApp.prototype.renderNotesView = function () {
+        var self = this;
+        var notes = this.getVisibleNotes();
+        var nbs = this.getWorkspaceNotebooks();
+        var activeNote = this.getActiveNote();
+        var activeWs = this.getActiveWorkspace();
+        var isTrash = this.state.filter === 'trash';
+
+        var nbChips = nbs.map(function (nb) {
+          var active = self.state.filter === 'notebook' && self.state.filterNbId === nb.id;
+          return '<button type="button" data-nb="' + nb.id + '" class="nv-chip ' + (active ? 'active' : '') + '">' + Utils.escapeHTML(nb.name) + '</button>';
+        }).join('');
+
+        var rowsHTML = notes.length === 0
+          ? '<div style="padding:44px 20px;text-align:center;font-size:13px;color:var(--ink-muted);">' +
+              (isTrash ? 'Sampah kosong.' : 'Belum ada catatan di bagian ini.') +
+            '</div>'
+          : notes.map(function (n) {
+              var selected = activeNote && activeNote.id === n.id;
+              var nb = nbs.find(function (b) { return b.id === n.notebookId; });
+              var excerpt = Utils.stripHTML(n.content).slice(0, 120) || 'Belum ada teks tambahan...';
+              var tagsHTML = (n.tags || []).slice(0, 2).map(function (t) {
+                return '<span class="nv-tag-badge">#' + Utils.escapeHTML(t) + '</span>';
+              }).join('');
+
+              return (
+                '<div data-open-note="' + n.id + '" class="nv-note-item ' + (selected ? 'selected' : '') + '">' +
+                  '<div style="min-width:0;flex:1;">' +
+                    '<div style="display:flex;align-items:center;gap:6px;">' +
+                      '<div data-row-title="' + n.id + '" class="nv-note-title">' + Utils.escapeHTML(n.title || 'Judul catatan') + '</div>' +
+                      (n.pinned && !n.trashed ? Icons.pinFill : '') +
+                      (n.favorite && !n.trashed ? Icons.starFill : '') +
+                    '</div>' +
+                    '<div class="nv-note-excerpt">' + Utils.escapeHTML(excerpt) + '</div>' +
+                    '<div class="nv-note-meta">' +
+                      '<span>' + Utils.escapeHTML(nb ? nb.name : 'Catatan') + ' · ' + Utils.relativeTime(n.updatedAt) + '</span>' +
+                      tagsHTML +
+                    '</div>' +
+                  '</div>' +
+                  '<button type="button" data-note-menu="' + n.id + '" class="nv-icon-btn" style="width:32px;height:32px;" aria-label="Opsi Catatan">' + Icons.dots + '</button>' +
+                '</div>'
+              );
+            }).join('');
+
+        var editorColHTML = '';
+        if (!activeNote) {
+          editorColHTML =
+            '<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;text-align:center;">' +
+              '<p style="margin:0 0 14px;font-size:13.5px;color:var(--ink-muted);">Pilih catatan di sebelah kiri atau mulai menulis halaman baru.</p>' +
+              '<button type="button" data-action="new-note" class="nv-btn nv-btn-primary">+ Catatan Baru</button>' +
+            '</div>';
+        } else {
+          var st = Utils.computeStats(activeNote.content);
+          var nbOpts = nbs.map(function (b) {
+            return '<option value="' + b.id + '" ' + (b.id === activeNote.notebookId ? 'selected' : '') + '>' + Utils.escapeHTML(b.name) + '</option>';
+          }).join('');
+          var tagPills = (activeNote.tags || []).map(function (t) {
+            return (
+              '<span class="nv-chip" style="height:24px;padding:0 8px;font-size:11.5px;color:var(--accent-hover);">#' + Utils.escapeHTML(t) +
+                (!activeNote.trashed ? '<button type="button" data-rm-tag="' + Utils.escapeHTML(t) + '" style="margin-left:5px;font-weight:700;">&times;</button>' : '') +
+              '</span>'
+            );
+          }).join('');
+
+          editorColHTML =
+            '<div class="nv-ed-header">' +
+              '<div style="display:flex;align-items:center;gap:6px;min-width:0;">' +
+                '<button type="button" id="ed-back-btn" class="nv-icon-btn nv-mobile-only" aria-label="Kembali">' + Icons.back + '</button>' +
+                '<select id="ed-nb-select" ' + (activeNote.trashed ? 'disabled' : '') + ' class="nv-select" style="width:auto;max-width:165px;padding:5px 10px;font-size:12.5px;">' + nbOpts + '</select>' +
+              '</div>' +
+              '<div style="display:flex;align-items:center;gap:2px;">' +
+                (activeNote.trashed
+                  ? '<button type="button" id="ed-restore-btn" class="nv-btn nv-btn-surface" style="min-height:34px;padding:4px 10px;font-size:12px;color:var(--success);">Pulihkan Catatan</button>'
+                  : '<button type="button" id="ed-pin-btn" class="nv-icon-btn" title="Sematkan">' + (activeNote.pinned ? Icons.pinFill : Icons.pin) + '</button>' +
+                    '<button type="button" id="ed-fav-btn" class="nv-icon-btn" title="Favorit">' + (activeNote.favorite ? Icons.starFill : Icons.star) + '</button>' +
+                    '<button type="button" id="ed-ver-btn" class="nv-icon-btn" title="Riwayat Versi">' + Icons.history + '</button>' +
+                    '<button type="button" id="ed-focus-btn" class="nv-icon-btn" title="Mode Fokus">' + Icons.focus + '</button>' +
+                    '<button type="button" id="ed-info-btn" class="nv-icon-btn" title="Info Dokumen">' + Icons.info + '</button>') +
+              '</div>' +
+            '</div>' +
+            (!activeNote.trashed
+              ? '<div class="nv-ed-toolbar no-scrollbar">' +
+                  '<button type="button" data-cmd="H1" class="nv-tool">H1</button>' +
+                  '<button type="button" data-cmd="H2" class="nv-tool">H2</button>' +
+                  '<button type="button" data-cmd="bold" class="nv-tool"><strong>B</strong></button>' +
+                  '<button type="button" data-cmd="italic" class="nv-tool"><em>I</em></button>' +
+                  '<button type="button" data-cmd="underline" class="nv-tool"><u>U</u></button>' +
+                  '<button type="button" data-cmd="strikeThrough" class="nv-tool"><s>S</s></button>' +
+                  '<button type="button" data-cmd="insertUnorderedList" class="nv-tool">• Poin</button>' +
+                  '<button type="button" data-cmd="insertOrderedList" class="nv-tool">1. Urut</button>' +
+                  '<button type="button" data-cmd="checklist" class="nv-tool">☑ Tugas</button>' +
+                  '<button type="button" data-cmd="BLOCKQUOTE" class="nv-tool">❝ Kutip</button>' +
+                  '<button type="button" data-cmd="codeBlock" class="nv-tool">&lt;/&gt;</button>' +
+                  '<button type="button" id="ed-link-btn" class="nv-tool" title="Tautan">' + Icons.link + '</button>' +
+                  '<button type="button" id="ed-img-btn" class="nv-tool" title="Gambar">' + Icons.image + '</button>' +
+                '</div>'
+              : '') +
+            '<div class="nv-ed-scroll">' +
+              '<div class="nv-ed-inner">' +
+                '<input type="text" id="ed-title" value="' + Utils.escapeHTML(activeNote.title) + '" ' + (activeNote.trashed ? 'readonly' : '') + ' placeholder="Judul catatan" class="nv-ed-title-input" />' +
+                '<div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid var(--border-hairline);">' +
+                  tagPills +
+                  (!activeNote.trashed ? '<input type="text" id="ed-tag-inp" placeholder="+ tag..." style="background:transparent;border:none;outline:none;font-size:12px;min-width:90px;padding:2px 0;" />' : '') +
+                '</div>' +
+                '<div id="ed-body" class="nv-ed-canvas" contenteditable="' + (activeNote.trashed ? 'false' : 'true') + '" data-placeholder="Mulai menulis di sini...">' + activeNote.content + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="nv-ed-footer">' +
+              '<span id="ed-status">Tersimpan</span>' +
+              '<span id="ed-stats">' + st.words + ' kata · ' + st.readingTime + '</span>' +
+            '</div>';
+        }
+
+        return (
+          '<div class="nv-split">' +
+            '<section class="nv-list-col ' + (this.state.mobileEditorOpen && activeNote ? 'mob-hide' : '') + '">' +
+              '<header class="nv-topbar">' +
+                '<button type="button" data-action="open-ws-sheet" class="nv-ws-trigger">' +
+                  '<span class="nv-mobile-only" style="display:inline-flex;">' + Icons.appIcon(24) + '</span>' +
+                  '<span>' + Utils.escapeHTML(activeWs.name) + ' ▾</span>' +
+                '</button>' +
+                '<div style="display:flex;align-items:center;gap:2px;">' +
+                  '<button type="button" data-action="quick-lock" class="nv-icon-btn" title="Kunci Aplikasi">' + Icons.lock + '</button>' +
+                  '<button type="button" data-action="open-more-sheet" class="nv-icon-btn" title="Opsi Lainnya">' + Icons.dots + '</button>' +
+                '</div>' +
+              '</header>' +
+              '<div class="nv-search-wrap">' +
+                '<div class="nv-search-field">' +
+                  Icons.search +
+                  '<input type="text" id="main-search" value="' + Utils.escapeHTML(this.state.searchQuery) + '" placeholder="Cari judul, isi catatan, atau #tag..." />' +
+                '</div>' +
+              '</div>' +
+              '<div class="nv-filter-strip no-scrollbar">' +
+                '<button type="button" data-filter="all" class="nv-chip ' + (this.state.filter === 'all' ? 'active' : '') + '">Semua</button>' +
+                '<button type="button" data-filter="pinned" class="nv-chip ' + (this.state.filter === 'pinned' ? 'active' : '') + '">Disematkan</button>' +
+                '<button type="button" data-filter="favorites" class="nv-chip ' + (this.state.filter === 'favorites' ? 'active' : '') + '">Favorit</button>' +
+                nbChips +
+                '<button type="button" data-action="new-notebook" class="nv-chip">+ Buku</button>' +
+              '</div>' +
+              (isTrash && notes.length > 0
+                ? '<div style="padding:8px 16px;border-bottom:1px solid var(--border-hairline);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-secondary);"><span>' + notes.length + ' catatan di Sampah</span><button type="button" id="empty-trash-btn" style="color:#F87171;font-weight:600;">Kosongkan</button></div>'
+                : '') +
+              '<div class="nv-note-list">' + rowsHTML + '</div>' +
+            '</section>' +
+            '<section class="nv-editor-col ' + (!this.state.mobileEditorOpen && !activeNote ? 'mob-hide' : '') + '">' + editorColHTML + '</section>' +
+          '</div>'
+        );
+      };
+
+      NoteVectorApp.prototype.renderTemplatesView = function () {
+        var rows = Templates.map(function (tpl) {
+          return (
+            '<div class="nv-note-item" style="align-items:center;">' +
+              '<div style="min-width:0;flex:1;">' +
+                '<div class="nv-note-title">' + Utils.escapeHTML(tpl.title) + '</div>' +
+                '<div class="nv-note-excerpt">' + Utils.escapeHTML(tpl.desc) + '</div>' +
+              '</div>' +
+              '<button type="button" data-use-tpl="' + tpl.id + '" class="nv-btn nv-btn-surface" style="min-height:34px;padding:4px 12px;font-size:12.5px;flex-shrink:0;">Gunakan</button>' +
+            '</div>'
+          );
+        }).join('');
+
+        return (
+          '<div style="flex:1;display:flex;flex-direction:column;height:100%;overflow:hidden;">' +
+            '<header class="nv-topbar">' +
+              '<strong style="font-size:16px;">Templat Dokumen</strong>' +
+              '<button type="button" data-view="notes" class="nv-icon-btn nv-mobile-only" aria-label="Tutup">' + Icons.close + '</button>' +
+            '</header>' +
+            '<div style="flex:1;overflow-y:auto;padding-bottom:84px;max-width:720px;width:100%;margin:0 auto;">' + rows + '</div>' +
+          '</div>'
+        );
+      };
+
+      NoteVectorApp.prototype.renderSettingsView = function () {
+        var s = this.state.settings;
+        var sec = s.security;
+
+        var themeCards = Themes.map(function (t) {
+          var active = s.theme === t.id;
+          return (
+            '<button type="button" data-pick-theme="' + t.id + '" style="padding:12px;border-radius:11px;border:1.5px solid ' + (active ? 'var(--accent)' : 'var(--border-hairline)') + ';background:' + (active ? 'var(--accent-muted)' : 'var(--bg-secondary)') + ';text-align:left;display:flex;flex-direction:column;gap:10px;">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;width:100%;">' +
+                '<div style="display:flex;">' +
+                  '<span style="width:18px;height:18px;border-radius:99px;background:' + t.bg + ';border:1px solid var(--border-strong);"></span>' +
+                  '<span style="width:18px;height:18px;border-radius:99px;background:' + t.surf + ';border:1px solid var(--border-strong);margin-left:-5px;"></span>' +
+                  '<span style="width:18px;height:18px;border-radius:99px;background:' + t.acc + ';border:1px solid var(--border-strong);margin-left:-5px;"></span>' +
+                '</div>' +
+                (active ? '<span style="color:var(--accent);">' + Icons.check + '</span>' : '<span style="font-size:10.5px;color:var(--ink-muted);">' + t.mode + '</span>') +
+              '</div>' +
+              '<div>' +
+                '<div style="font-size:13px;font-weight:600;">' + Utils.escapeHTML(t.name) + '</div>' +
+                '<div style="font-size:11px;color:var(--ink-muted);margin-top:2px;">' + Utils.escapeHTML(t.desc) + '</div>' +
+              '</div>' +
+            '</button>'
+          );
+        }).join('');
+
+        return (
+          '<div style="flex:1;display:flex;flex-direction:column;height:100%;overflow:hidden;">' +
+            '<header class="nv-topbar">' +
+              '<strong style="font-size:16px;">Pengaturan</strong>' +
+              '<button type="button" data-view="notes" class="nv-icon-btn nv-mobile-only" aria-label="Tutup">' + Icons.close + '</button>' +
+            '</header>' +
+            '<div style="flex:1;overflow-y:auto;padding:18px 16px 96px;">' +
+              '<div style="max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:28px;">' +
+
+                /* Bagian 1: Tampilan & Tema */
+                '<section>' +
+                  '<div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);margin-bottom:10px;">Tampilan &amp; Tema</div>' +
+                  '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;">' + themeCards + '</div>' +
+                  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">' +
+                    '<div><label style="display:block;font-size:12px;color:var(--ink-secondary);margin-bottom:4px;">Jenis Huruf</label><select id="set-font" class="nv-select"><option value="sans" ' + (s.editorFont === 'sans' ? 'selected' : '') + '>Modern Sans</option><option value="serif" ' + (s.editorFont === 'serif' ? 'selected' : '') + '>Editorial Serif</option><option value="mono" ' + (s.editorFont === 'mono' ? 'selected' : '') + '>Monospace</option></select></div>' +
+                    '<div><label style="display:block;font-size:12px;color:var(--ink-secondary);margin-bottom:4px;">Ukuran Teks</label><select id="set-size" class="nv-select"><option value="15" ' + (s.editorSize === 15 ? 'selected' : '') + '>Kecil (15px)</option><option value="16" ' + (s.editorSize === 16 ? 'selected' : '') + '>Normal (16px)</option><option value="18" ' + (s.editorSize === 18 ? 'selected' : '') + '>Besar (18px)</option></select></div>' +
+                  '</div>' +
+                '</section>' +
+
+                /* Bagian 2: Keamanan & Kunci PIN */
+                '<section style="border-top:1px solid var(--border-hairline);padding-top:22px;">' +
+                  '<div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);margin-bottom:10px;">Keamanan &amp; Kunci Aplikasi</div>' +
+                  '<div style="background:var(--bg-secondary);border:1px solid var(--border-hairline);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:12px;">' +
+                    '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">' +
+                      '<div><div style="font-size:14px;font-weight:600;">Kunci PIN / Sandi</div><div style="font-size:12px;color:var(--ink-secondary);">' + (sec.enabled ? (sec.mode === 'pin' ? 'Aktif · PIN ' + sec.pinLength + ' Digit' : 'Aktif · Sandi Teks') : 'Nonaktif') + '</div></div>' +
+                      (!sec.enabled
+                        ? '<button type="button" id="sec-enable-btn" class="nv-btn nv-btn-primary">Aktifkan</button>'
+                        : '<button type="button" data-action="quick-lock" class="nv-btn nv-btn-primary">Kunci Sekarang</button>') +
+                    '</div>' +
+                    (sec.enabled
+                      ? '<div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:10px;border-top:1px solid var(--border-hairline);">' +
+                          '<button type="button" id="sec-change-btn" class="nv-btn nv-btn-surface" style="min-height:34px;font-size:12px;">Ubah PIN / Sandi</button>' +
+                          '<button type="button" id="sec-disable-btn" class="nv-btn nv-btn-danger" style="min-height:34px;font-size:12px;">Nonaktifkan</button>' +
+                          '<select id="sec-auto-sel" class="nv-select" style="width:auto;padding:5px 10px;font-size:12px;">' +
+                            '<option value="startup" ' + (sec.autoLock === 'startup' ? 'selected' : '') + '>Kunci saat dibuka</option>' +
+                            '<option value="idle_1m" ' + (sec.autoLock === 'idle_1m' ? 'selected' : '') + '>Otomatis 1 menit</option>' +
+                            '<option value="idle_5m" ' + (sec.autoLock === 'idle_5m' ? 'selected' : '') + '>Otomatis 5 menit</option>' +
+                            '<option value="manual" ' + (sec.autoLock === 'manual' ? 'selected' : '') + '>Manual saja</option>' +
+                          '</select>' +
+                        '</div>'
+                      : '') +
+                  '</div>' +
+                '</section>' +
+
+                /* Bagian 3: Cadangan & Pemulihan Data */
+                '<section style="border-top:1px solid var(--border-hairline);padding-top:22px;">' +
+                  '<div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);margin-bottom:10px;">Cadangan &amp; Data Lokal</div>' +
+                  '<div style="display:flex;flex-wrap:wrap;gap:10px;">' +
+                    '<button type="button" id="btn-exp-json" class="nv-btn nv-btn-surface">Ekspor Cadangan JSON</button>' +
+                    '<button type="button" id="btn-imp-json" class="nv-btn nv-btn-surface">Impor Cadangan JSON</button>' +
+                  '</div>' +
+                '</section>' +
+
+                /* Bagian 4: Tentang Note Vector */
+                '<section style="border-top:1px solid var(--border-hairline);padding-top:22px;">' +
+                  Icons.fullBrandLockup() +
+                  '<p style="margin:12px 0 4px;font-size:13px;color:var(--ink-secondary);line-height:1.6;">Dikembangkan oleh <strong>FinoraTech</strong>. Seluruh catatan disimpan secara lokal di perangkat Anda agar tetap cepat, pribadi, dan dapat diakses kapan saja.</p>' +
+                  '<div style="font-size:12px;color:var(--ink-muted);">Versi 1.0.0</div>' +
+                '</section>' +
+
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      };
+
+      NoteVectorApp.prototype.renderMobileBar = function () {
+        if (this.state.focusMode) return '';
+        var v = this.state.view;
+        return (
+          '<nav class="nv-mobile-bar">' +
+            '<button type="button" data-view="notes" class="nv-tab-btn ' + (v === 'notes' ? 'active' : '') + '">' + Icons.notes + '<span>Catatan</span></button>' +
+            '<button type="button" data-action="open-nb-sheet" class="nv-tab-btn">' + Icons.book + '<span>Buku</span></button>' +
+            '<button type="button" data-action="new-note" class="nv-fab-btn" aria-label="Tulis Catatan Baru">' + Icons.plus + '</button>' +
+            '<button type="button" data-view="templates" class="nv-tab-btn ' + (v === 'templates' ? 'active' : '') + '">' + Icons.templates + '<span>Templat</span></button>' +
+            '<button type="button" data-view="settings" class="nv-tab-btn ' + (v === 'settings' ? 'active' : '') + '">' + Icons.settings + '<span>Pengaturan</span></button>' +
+          '</nav>'
+        );
+      };
+
+      /* ========================================================================
+         11. RENDER UTAMA & PENGIKATAN EVENT
+         ======================================================================== */
+      NoteVectorApp.prototype.render = function () {
+        var app = document.getElementById('app');
+        if (!app) return;
+        app.className = this.state.focusMode ? 'nv-focus-mode' : '';
+
+        var content = '';
+        if (this.state.view === 'templates') content = this.renderTemplatesView();
+        else if (this.state.view === 'settings') content = this.renderSettingsView();
+        else content = this.renderNotesView();
+
+        app.innerHTML =
+          this.renderDesktopSidebar() +
+          '<main class="nv-main">' + content + '</main>' +
+          this.renderMobileBar();
+
+        this.bindEvents();
+        this.renderLockScreen();
+      };
+
+      NoteVectorApp.prototype.bindEvents = function () {
+        var self = this;
+
+        document.querySelectorAll('[data-action="new-note"]').forEach(function (b) {
+          b.onclick = function () { self.createNote(); };
+        });
+
+        document.querySelectorAll('[data-action="open-ws-sheet"]').forEach(function (b) {
+          b.onclick = function () { self.openWorkspaceSheet(); };
+        });
+
+        document.querySelectorAll('[data-action="open-more-sheet"]').forEach(function (b) {
+          b.onclick = function () { self.openMoreSheet(); };
+        });
+
+        document.querySelectorAll('[data-action="open-nb-sheet"]').forEach(function (b) {
+          b.onclick = function () { self.openNotebooksSheet(); };
+        });
+
+        document.querySelectorAll('[data-action="new-notebook"]').forEach(function (b) {
+          b.onclick = function () { self.openNotebooksSheet(); };
+        });
+
+        document.querySelectorAll('[data-action="quick-lock"]').forEach(function (b) {
+          b.onclick = function () {
+            var sec = self.state.settings.security;
+            if (sec && sec.enabled && sec.hash) self.lockNow(false);
+            else self.openSecuritySheet(false);
+          };
+        });
+
+        document.querySelectorAll('[data-view]').forEach(function (b) {
+          b.onclick = function () {
+            self.state.view = b.getAttribute('data-view');
+            if (self.state.view === 'notes') self.state.mobileEditorOpen = false;
+            self.render();
+          };
+        });
+
+        document.querySelectorAll('[data-filter]').forEach(function (b) {
+          b.onclick = function () {
+            self.state.view = 'notes';
+            self.state.filter = b.getAttribute('data-filter');
+            self.state.filterNbId = null;
+            self.state.mobileEditorOpen = false;
+            self.render();
+          };
+        });
+
+        document.querySelectorAll('[data-nb]').forEach(function (b) {
+          b.onclick = function () {
+            self.state.view = 'notes';
+            self.state.filter = 'notebook';
+            self.state.filterNbId = b.getAttribute('data-nb');
+            self.state.mobileEditorOpen = false;
+            self.render();
+          };
+        });
+
+        var searchInp = document.getElementById('main-search');
+        if (searchInp) {
+          searchInp.oninput = function (e) {
+            self.state.searchQuery = e.target.value;
+            self.render();
+            var ref = document.getElementById('main-search');
+            if (ref) { ref.focus(); ref.setSelectionRange(ref.value.length, ref.value.length); }
+          };
+        }
+
+        document.querySelectorAll('[data-open-note]').forEach(function (row) {
+          row.onclick = function (e) {
+            if (e.target && e.target.closest('[data-note-menu]')) return;
+            self.openNote(row.getAttribute('data-open-note'));
+          };
+        });
+
+        document.querySelectorAll('[data-note-menu]').forEach(function (btn) {
+          btn.onclick = function (e) {
+            e.stopPropagation();
+            self.openNoteActionSheet(btn.getAttribute('data-note-menu'));
+          };
+        });
+
+        var emptyTrash = document.getElementById('empty-trash-btn');
+        if (emptyTrash) {
+          emptyTrash.onclick = function () {
+            var wsId = self.getActiveWorkspace().id;
+            self.state.notes = self.state.notes.filter(function (n) { return !(n.workspaceId === wsId && n.trashed); });
+            self.state.activeNoteId = null;
+            self.saveAll();
+            self.render();
+            self.toast('Sampah dikosongkan');
+          };
+        }
+
+        /* Event Editor */
+        var activeNote = this.getActiveNote();
+        if (activeNote) {
+          var backBtn = document.getElementById('ed-back-btn');
+          if (backBtn) backBtn.onclick = function () { self.state.mobileEditorOpen = false; self.render(); };
+
+          var nbSel = document.getElementById('ed-nb-select');
+          if (nbSel) nbSel.onchange = function (e) { activeNote.notebookId = e.target.value; self.saveAll(); };
+
+          var restBtn = document.getElementById('ed-restore-btn');
+          if (restBtn) {
+            restBtn.onclick = function () {
+              activeNote.trashed = false;
+              activeNote.updatedAt = Date.now();
+              self.saveAll();
+              self.render();
+              self.toast('Catatan dipulihkan');
+            };
+          }
+
+          var pinBtn = document.getElementById('ed-pin-btn');
+          if (pinBtn) pinBtn.onclick = function () { activeNote.pinned = !activeNote.pinned; self.saveAll(); self.render(); };
+
+          var favBtn = document.getElementById('ed-fav-btn');
+          if (favBtn) favBtn.onclick = function () { activeNote.favorite = !activeNote.favorite; self.saveAll(); self.render(); };
+
+          var focusBtn = document.getElementById('ed-focus-btn');
+          if (focusBtn) focusBtn.onclick = function () { self.state.focusMode = !self.state.focusMode; self.render(); };
+
+          var tagInp = document.getElementById('ed-tag-inp');
+          if (tagInp) {
+            tagInp.onkeydown = function (e) {
+              if (e.key === 'Enter' || e.key === ',') {
+                e.preventDefault();
+                var t = tagInp.value.replace(/^#/, '').trim().toLowerCase();
+                if (t && (activeNote.tags || []).indexOf(t) < 0) {
+                  activeNote.tags = (activeNote.tags || []).concat([t]);
+                  self.saveAll();
+                  self.render();
+                } else tagInp.value = '';
+              }
+            };
+          }
+
+          document.querySelectorAll('[data-rm-tag]').forEach(function (b) {
+            b.onclick = function () {
+              var tg = b.getAttribute('data-rm-tag');
+              activeNote.tags = (activeNote.tags || []).filter(function (x) { return x !== tg; });
+              self.saveAll();
+              self.render();
+            };
+          });
+
+          var edTitle = document.getElementById('ed-title');
+          if (edTitle) {
+            edTitle.oninput = function () {
+              var st = document.getElementById('ed-status');
+              if (st) st.textContent = 'Menyimpan...';
+              self.debouncedSave();
+            };
+          }
+
+          var edBody = document.getElementById('ed-body');
+          if (edBody) {
+            edBody.oninput = function () {
+              var stEl = document.getElementById('ed-status');
+              if (stEl) stEl.textContent = 'Menyimpan...';
+              var st = Utils.computeStats(edBody.innerHTML);
+              var statBar = document.getElementById('ed-stats');
+              if (statBar) statBar.textContent = st.words + ' kata · ' + st.readingTime;
+              self.debouncedSave();
+            };
+
+            edBody.onkeyup = function (e) {
+              if (e.key !== ' ') return;
+              var sel = window.getSelection();
+              if (!sel || !sel.rangeCount || !sel.isCollapsed) return;
+              var range = sel.getRangeAt(0);
+              var node = range.startContainer;
+              if (node.nodeType !== 3) return;
+              var prefix = node.textContent.slice(0, range.startOffset);
+              if (prefix === '#' || prefix === '##' || prefix === '###') {
+                e.preventDefault();
+                node.textContent = node.textContent.slice(range.startOffset);
+                document.execCommand('formatBlock', false, 'H' + prefix.length);
+                self.debouncedSave();
+              } else if (prefix === '-' || prefix === '*') {
+                e.preventDefault();
+                node.textContent = node.textContent.slice(range.startOffset);
+                document.execCommand('insertUnorderedList', false, null);
+                self.debouncedSave();
+              } else if (prefix === '>') {
+                e.preventDefault();
+                node.textContent = node.textContent.slice(range.startOffset);
+                document.execCommand('formatBlock', false, 'BLOCKQUOTE');
+                self.debouncedSave();
+              } else if (prefix === '[]') {
+                e.preventDefault();
+                node.textContent = node.textContent.slice(range.startOffset);
+                document.execCommand('insertHTML', false, '<div class="nv-checklist-item" data-checked="false"><input type="checkbox" class="nv-checklist-box"><div class="nv-checklist-text" contenteditable="true">Tugas baru</div></div><p><br></p>');
+                self.debouncedSave();
+              }
+            };
+
+            edBody.onchange = function (e) {
+              if (e.target && e.target.classList.contains('nv-checklist-box')) self.debouncedSave();
+            };
+          }
+
+          document.querySelectorAll('[data-cmd]').forEach(function (btn) {
+            btn.onmousedown = function (e) { e.preventDefault(); };
+            btn.onclick = function () {
+              var cmd = btn.getAttribute('data-cmd');
+              if (!edBody) return;
+              edBody.focus();
+              if (cmd === 'H1' || cmd === 'H2' || cmd === 'BLOCKQUOTE') {
+                document.execCommand('formatBlock', false, cmd);
+              } else if (cmd === 'checklist') {
+                document.execCommand('insertHTML', false, '<div class="nv-checklist-item" data-checked="false"><input type="checkbox" class="nv-checklist-box"><div class="nv-checklist-text" contenteditable="true">Tugas baru</div></div><p><br></p>');
+              } else if (cmd === 'codeBlock') {
+                document.execCommand('insertHTML', false, '<pre><code>// Kode...</code></pre><p><br></p>');
+              } else {
+                document.execCommand(cmd, false, null);
+              }
+              self.debouncedSave();
+            };
+          });
+
+          var linkBtn = document.getElementById('ed-link-btn');
+          if (linkBtn) {
+            linkBtn.onclick = function () {
+              self.openSheet(
+                '<div style="padding:12px 16px;border-bottom:1px solid var(--border-hairline);display:flex;justify-content:space-between;align-items:center;"><strong>Sisipkan Tautan</strong><button type="button" id="lk-c" class="nv-icon-btn">' + Icons.close + '</button></div>' +
+                '<form id="lk-f" style="padding:16px;display:flex;flex-direction:column;gap:10px;"><input type="text" id="lk-t" class="nv-input" placeholder="Teks tautan..." /><input type="url" id="lk-u" required class="nv-input" placeholder="https://..." /><button type="submit" class="nv-btn nv-btn-primary">Sisipkan</button></form>'
+              );
+              document.getElementById('lk-c').onclick = function () { self.closeSheet(); };
+              document.getElementById('lk-f').onsubmit = function (e) {
+                e.preventDefault();
+                var u = document.getElementById('lk-u').value.trim();
+                var t = document.getElementById('lk-t').value.trim() || u;
+                self.closeSheet();
+                if (edBody && u) {
+                  edBody.focus();
+                  document.execCommand('insertHTML', false, '<a href="' + Utils.escapeHTML(u) + '" target="_blank" rel="noopener">' + Utils.escapeHTML(t) + '</a>&nbsp;');
+                  self.debouncedSave();
+                }
+              };
+            };
+          }
+
+          var imgBtn = document.getElementById('ed-img-btn');
+          if (imgBtn) {
+            imgBtn.onclick = function () {
+              self.openSheet(
+                '<div style="padding:12px 16px;border-bottom:1px solid var(--border-hairline);display:flex;justify-content:space-between;align-items:center;"><strong>Sisipkan Gambar</strong><button type="button" id="im-c" class="nv-icon-btn">' + Icons.close + '</button></div>' +
+                '<div style="padding:16px;"><input type="file" id="im-f" accept="image/*" style="font-size:13px;" /></div>'
+              );
+              document.getElementById('im-c').onclick = function () { self.closeSheet(); };
+              document.getElementById('im-f').onchange = function (e) {
+                var file = e.target.files && e.target.files[0];
+                if (!file) return;
+                var reader = new FileReader();
+                reader.onload = function (ev) {
+                  var img = new Image();
+                  img.onload = function () {
+                    var c = document.createElement('canvas');
+                    var scale = img.width > 960 ? 960 / img.width : 1;
+                    c.width = Math.round(img.width * scale);
+                    c.height = Math.round(img.height * scale);
+                    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+                    self.closeSheet();
+                    if (edBody) {
+                      edBody.focus();
+                      document.execCommand('insertHTML', false, '<img src="' + c.toDataURL('image/jpeg', 0.8) + '" alt="Gambar" /><p><br></p>');
+                      self.debouncedSave();
+                    }
+                  };
+                  img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+              };
+            };
+          }
+
+          var verBtn = document.getElementById('ed-ver-btn');
+          if (verBtn) {
+            verBtn.onclick = function () {
+              var vers = self.state.versions.filter(function (v) { return v.noteId === activeNote.id; });
+              var rows = vers.length === 0
+                ? '<div style="padding:20px;text-align:center;font-size:12.5px;color:var(--ink-muted);">Belum ada riwayat versi.</div>'
+                : vers.map(function (v) {
+                    return (
+                      '<div class="nv-sheet-action" style="justify-content:space-between;">' +
+                        '<div><div style="font-size:13px;font-weight:600;">' + Utils.escapeHTML(v.title) + '</div><div style="font-size:11px;color:var(--ink-muted);">' + Utils.formatDateTime(v.createdAt) + '</div></div>' +
+                        '<button type="button" data-res-v="' + v.id + '" class="nv-btn nv-btn-surface" style="min-height:32px;padding:4px 10px;font-size:12px;">Pulihkan</button>' +
+                      '</div>'
+                    );
+                  }).join('');
+
+              self.openSheet(
+                '<div style="padding:12px 16px;border-bottom:1px solid var(--border-hairline);display:flex;justify-content:space-between;align-items:center;"><strong>Riwayat Versi</strong><button type="button" id="v-c" class="nv-icon-btn">' + Icons.close + '</button></div>' +
+                '<div style="padding:12px 16px;border-bottom:1px solid var(--border-hairline);"><button type="button" id="v-snap" class="nv-btn nv-btn-primary" style="width:100%;">+ Simpan Versi Saat Ini</button></div>' +
+                '<div style="overflow-y:auto;">' + rows + '</div>'
+              );
+              document.getElementById('v-c').onclick = function () { self.closeSheet(); };
+              document.getElementById('v-snap').onclick = function () {
+                self.persistActiveEditor();
+                self.captureVersion(activeNote, 'Rekaman manual');
+                self.closeSheet();
+                self.toast('Versi disimpan');
+              };
+              document.querySelectorAll('[data-res-v]').forEach(function (b) {
+                b.onclick = function () {
+                  var v = self.state.versions.find(function (x) { return x.id === b.getAttribute('data-res-v'); });
+                  if (v) {
+                    activeNote.title = v.title;
+                    activeNote.content = v.content;
+                    activeNote.updatedAt = Date.now();
+                    self.saveAll();
+                    self.closeSheet();
+                    self.render();
+                    self.toast('Versi dipulihkan');
+                  }
+                };
+              });
+            };
+          }
+
+          var infoBtn = document.getElementById('ed-info-btn');
+          if (infoBtn) {
+            infoBtn.onclick = function () {
+              var st = Utils.computeStats(activeNote.content);
+              self.openSheet(
+                '<div style="padding:12px 16px;border-bottom:1px solid var(--border-hairline);display:flex;justify-content:space-between;align-items:center;"><strong>Informasi Dokumen</strong><button type="button" id="i-c" class="nv-icon-btn">' + Icons.close + '</button></div>' +
+                '<div style="padding:16px;display:flex;flex-direction:column;gap:10px;font-size:13px;">' +
+                  '<div style="display:flex;justify-content:space-between;"><span style="color:var(--ink-secondary);">Jumlah Kata</span><strong>' + st.words + '</strong></div>' +
+                  '<div style="display:flex;justify-content:space-between;"><span style="color:var(--ink-secondary);">Jumlah Karakter</span><strong>' + st.chars + '</strong></div>' +
+                  '<div style="display:flex;justify-content:space-between;"><span style="color:var(--ink-secondary);">Estimasi Baca</span><strong>' + st.readingTime + '</strong></div>' +
+                  '<div style="display:flex;justify-content:space-between;"><span style="color:var(--ink-secondary);">Dibuat</span><strong>' + Utils.formatDateTime(activeNote.createdAt) + '</strong></div>' +
+                  '<div style="display:flex;justify-content:space-between;"><span style="color:var(--ink-secondary);">Terakhir Diubah</span><strong>' + Utils.formatDateTime(activeNote.updatedAt) + '</strong></div>' +
+                '</div>'
+              );
+              document.getElementById('i-c').onclick = function () { self.closeSheet(); };
+            };
+          }
+        }
+
+        /* Event Templat */
+        document.querySelectorAll('[data-use-tpl]').forEach(function (b) {
+          b.onclick = function () {
+            var tpl = Templates.find(function (t) { return t.id === b.getAttribute('data-use-tpl'); });
+            if (!tpl) return;
+            self.createNote({
+              title: tpl.id === 'tpl_blank' ? '' : tpl.title,
+              tags: tpl.tags,
+              content: tpl.html
+            });
+          };
+        });
+
+        /* Event Pengaturan */
+        document.querySelectorAll('[data-pick-theme]').forEach(function (b) {
+          b.onclick = function () {
+            self.state.settings.theme = b.getAttribute('data-pick-theme');
+            self.saveAll();
+            self.applyTokens();
+            self.render();
+          };
+        });
+
+        var setFont = document.getElementById('set-font');
+        if (setFont) setFont.onchange = function (e) { self.state.settings.editorFont = e.target.value; self.saveAll(); self.applyTokens(); };
+        var setSize = document.getElementById('set-size');
+        if (setSize) setSize.onchange = function (e) { self.state.settings.editorSize = Number(e.target.value); self.saveAll(); self.applyTokens(); };
+
+        var secEn = document.getElementById('sec-enable-btn');
+        if (secEn) secEn.onclick = function () { self.openSecuritySheet(false); };
+        var secCh = document.getElementById('sec-change-btn');
+        if (secCh) secCh.onclick = function () { self.openSecuritySheet(true); };
+        var secDis = document.getElementById('sec-disable-btn');
+        if (secDis) secDis.onclick = function () { self.openDisableSecuritySheet(); };
+        var secAuto = document.getElementById('sec-auto-sel');
+        if (secAuto) {
+          secAuto.onchange = function (e) {
+            self.state.settings.security.autoLock = e.target.value;
+            self.saveAll();
+            self.toast('Pengaturan kunci disimpan');
+          };
+        }
+
+        var expJson = document.getElementById('btn-exp-json');
+        if (expJson) {
+          expJson.onclick = function () {
+            var payload = JSON.stringify({
+              application: 'Note Vector',
+              developer: 'FinoraTech',
+              exportedAt: new Date().toISOString(),
+              data: {
+                settings: self.state.settings,
+                notebooks: self.state.notebooks,
+                notes: self.state.notes,
+                versions: self.state.versions
+              }
+            }, null, 2);
+            try {
+              var blob = new Blob([payload], { type: 'application/json' });
+              var url = URL.createObjectURL(blob);
+              var a = document.createElement('a');
+              a.href = url;
+              a.download = 'cadangan-note-vector-' + new Date().toISOString().slice(0, 10) + '.json';
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              URL.revokeObjectURL(url);
+              self.toast('Cadangan JSON diunduh');
+            } catch (e) {
+              self.openSheet(
+                '<div style="padding:12px 16px;border-bottom:1px solid var(--border-hairline);display:flex;justify-content:space-between;align-items:center;"><strong>Salin Cadangan JSON</strong><button type="button" id="cp-c" class="nv-icon-btn">' + Icons.close + '</button></div>' +
+                '<div style="padding:16px;display:flex;flex-direction:column;gap:10px;"><textarea id="cp-t" rows="7" readonly class="nv-textarea">' + Utils.escapeHTML(payload) + '</textarea><button type="button" id="cp-b" class="nv-btn nv-btn-primary">Salin Teks</button></div>'
+              );
+              document.getElementById('cp-c').onclick = function () { self.closeSheet(); };
+              document.getElementById('cp-b').onclick = function () {
+                document.getElementById('cp-t').select();
+                document.execCommand('copy');
+                self.toast('Disalin ke papan klip');
+              };
+            }
+          };
+        }
+
+        var impJson = document.getElementById('btn-imp-json');
+        if (impJson) {
+          impJson.onclick = function () {
+            self.openSheet(
+              '<div style="padding:12px 16px;border-bottom:1px solid var(--border-hairline);display:flex;justify-content:space-between;align-items:center;"><strong>Impor Cadangan JSON</strong><button type="button" id="ij-c" class="nv-icon-btn">' + Icons.close + '</button></div>' +
+              '<div style="padding:16px;display:flex;flex-direction:column;gap:10px;">' +
+                '<input type="file" id="ij-f" accept=".json,application/json" style="font-size:12px;" />' +
+                '<textarea id="ij-t" rows="5" class="nv-textarea" placeholder="Tempel teks JSON cadangan di sini..."></textarea>' +
+                '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">' +
+                  '<button type="button" id="ij-merge" class="nv-btn nv-btn-primary">Gabungkan</button>' +
+                  '<button type="button" id="ij-replace" class="nv-btn nv-btn-danger">Timpa Semua</button>' +
+                '</div>' +
+              '</div>'
+            );
+            document.getElementById('ij-c').onclick = function () { self.closeSheet(); };
+            document.getElementById('ij-f').onchange = function (e) {
+              var f = e.target.files && e.target.files[0];
+              if (!f) return;
+              var r = new FileReader();
+              r.onload = function (ev) { document.getElementById('ij-t').value = ev.target.result; };
+              r.readAsText(f);
+            };
+            var applyImport = function (replaceAll) {
+              try {
+                var parsed = JSON.parse(document.getElementById('ij-t').value);
+                var d = parsed.data || parsed;
+                if (!Array.isArray(d.notes)) throw new Error('Invalid');
+                var wsId = self.getActiveWorkspace().id;
+                var cleanNotes = d.notes.filter(function (n) { return n && n.id; }).map(function (n) {
+                  return Object.assign({}, n, { workspaceId: wsId, content: Utils.sanitizeHTML(n.content || '') });
+                });
+                if (replaceAll) {
+                  self.state.notes = cleanNotes;
+                } else {
+                  cleanNotes.forEach(function (cn) {
+                    var idx = self.state.notes.findIndex(function (x) { return x.id === cn.id; });
+                    if (idx >= 0) self.state.notes[idx] = cn;
+                    else self.state.notes.push(cn);
+                  });
+                }
+                self.saveAll();
+                self.closeSheet();
+                self.render();
+                self.toast('Berhasil memulihkan ' + cleanNotes.length + ' catatan');
+              } catch (err) {
+                self.toast('Format JSON tidak valid');
+              }
+            };
+            document.getElementById('ij-merge').onclick = function () { applyImport(false); };
+            document.getElementById('ij-replace').onclick = function () { applyImport(true); };
+          };
+        }
+      };
+
+      /* ========================================================================
+         12. INISIALISASI GLOBAL & KEYBOARD / IDLE LOCK
+         ======================================================================== */
+      function boot() {
+        if (window.__NV_BOOTED__) return;
+        window.__NV_BOOTED__ = true;
+        try {
+          var app = new NoteVectorApp();
+          window.NoteVector = app;
+          app.applyTokens();
+          app.render();
+
+          ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
+            window.addEventListener(ev, function () { app.state.lastActivityAt = Date.now(); }, { passive: true });
+          });
+
+          setInterval(function () {
+            var sec = app.state.settings.security;
+            if (!sec || !sec.enabled || !sec.hash || app.state.isLocked) return;
+            var limit = sec.autoLock === 'idle_1m' ? 60000 : (sec.autoLock === 'idle_5m' ? 300000 : 0);
+            if (limit > 0 && (Date.now() - app.state.lastActivityAt) >= limit) app.lockNow(true);
+          }, 5000);
+
+          window.addEventListener('keydown', function (e) {
+            if (app.state.isLocked) {
+              var sec = app.state.settings.security;
+              if (sec && sec.mode === 'pin') {
+                if (/^[0-9]$/.test(e.key) && app.state.lockPinInput.length < sec.pinLength) {
+                  e.preventDefault();
+                  app.state.lockPinInput += e.key;
+                  app.renderLockScreen();
+                  if (app.state.lockPinInput.length === sec.pinLength) {
+                    var code = app.state.lockPinInput;
+                    setTimeout(function () { app.tryUnlock(code); }, 90);
+                  }
+                } else if (e.key === 'Backspace') {
+                  e.preventDefault();
+                  app.state.lockPinInput = app.state.lockPinInput.slice(0, -1);
+                  app.renderLockScreen();
+                }
+              }
+              return;
+            }
+            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+              e.preventDefault();
+              var inp = document.getElementById('main-search');
+              if (inp) inp.focus();
+            } else if (e.key === 'Escape') {
+              var sh = document.getElementById('sheet-root');
+              if (sh && sh.innerHTML.trim()) app.closeSheet();
+              else if (app.state.focusMode) { app.state.focusMode = false; app.render(); }
+            }
+          });
+        } catch (err) {
+          console.error('NoteVector Boot Error:', err);
+        }
+      }
+
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+      else boot();
+    })();
+  </script>
 </body>
 </html>
