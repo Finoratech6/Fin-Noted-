@@ -20,6 +20,7 @@
   const find = (id) => S.notes.find((n) => n.id === id);
   const active = () => S.notes.filter((n) => !n.deletedAt);
   const trashed = () => S.notes.filter((n) => n.deletedAt);
+  const isBlank = (n) => !n.title.trim() && !n.body.trim();
 
   function sanitize(n) {
     if (!n || typeof n !== 'object' || typeof n.id !== 'string' || !n.id) return null;
@@ -85,6 +86,19 @@
     clearTimeout(S.timer); S.timer = null;
     const n = S.pending; S.pending = null;
     if (n) await saveNote(n);
+  }
+
+  // Dipanggil saat meninggalkan editor: catatan kosong dibuang, catatan lain disimpan.
+  async function leave() {
+    const n = S.editing && find(S.editing);
+    if (n && isBlank(n) && !n.deletedAt) {
+      if (S.pending === n) { S.pending = null; clearTimeout(S.timer); S.timer = null; }
+      S.notes = S.notes.filter((x) => x !== n);
+      S.editing = null;
+      try { await NVDB.removeMany([n.id]); } catch (err) { console.error(err); }
+      return;
+    }
+    await flush();
   }
 
   async function load() {
@@ -318,24 +332,25 @@
   function closeMenu() { $('#app').classList.remove('menu'); }
 
   async function go(view, filter) {
-    await flush();
+    await leave();
     Object.assign(S, { view, editing: null, preview: false, focus: false, query: '', filter: filter || { nb: '', cat: '', tag: '' } });
     $('#search').value = '';
     closeMenu(); render(); $('#view').scrollTop = 0;
   }
 
   async function openNote(id) {
-    await flush();
+    await leave();
     Object.assign(S, { editing: id, preview: false, focus: false });
     render(); $('#view').scrollTop = 0;
   }
 
+  // Catatan baru hanya disimpan ke database setelah pengguna mulai mengetik.
   async function createNote() {
-    await flush();
-    const n = { id: uid(), title: '', body: '', notebook: S.filter.nb, category: S.filter.cat, tags: S.filter.tag ? [S.filter.tag] : [], pinned: false, favorite: false, deletedAt: null, createdAt: Date.now(), updatedAt: Date.now() };
+    await leave();
+    const now = Date.now();
+    const n = { id: uid(), title: '', body: '', notebook: S.filter.nb, category: S.filter.cat, tags: S.filter.tag ? [S.filter.tag] : [], pinned: false, favorite: false, deletedAt: null, createdAt: now, updatedAt: now };
     S.notes.push(n);
     Object.assign(S, { editing: n.id, preview: false, focus: false });
-    await saveNote(n);
     render();
     $('#ed-title').focus();
   }
@@ -447,7 +462,7 @@
     const cur = id || S.editing;
     switch (act) {
       case 'new': return createNote();
-      case 'back': await flush(); Object.assign(S, { editing: null, focus: false }); return render();
+      case 'back': await leave(); Object.assign(S, { editing: null, focus: false }); return render();
       case 'focus': S.focus = !S.focus; return render();
       case 'preview': S.preview = !S.preview; return render();
       case 'dup': return duplicate();
@@ -495,7 +510,7 @@
     S.query = e.target.value;
     const inList = ['all', 'favorites', 'pinned', 'trash'].includes(S.view) && !S.editing;
     if (S.query.trim() && !inList) {
-      await flush();
+      await leave();
       Object.assign(S, { view: 'all', editing: null, preview: false, focus: false });
       render();
     } else if (inList) renderList();
@@ -524,6 +539,12 @@
     applyPrefs();
     navigator.storage?.persist?.().catch(() => {});
     await load();
+    const blanks = S.notes.filter((n) => isBlank(n) && !n.deletedAt);
+    if (blanks.length) {
+      S.notes = S.notes.filter((n) => !blanks.includes(n));
+      try { await NVDB.removeMany(blanks.map((n) => n.id)); toast(`${nf(blanks.length)} catatan kosong dibersihkan.`); }
+      catch (err) { console.error(err); }
+    }
     render();
     status('Siap');
   }
